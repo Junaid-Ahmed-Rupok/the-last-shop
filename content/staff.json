@@ -1,0 +1,109 @@
+{
+ "roles": [
+  {
+   "id": "cashier",
+   "name": "Cashier",
+   "wage": 3200,
+   "effect": "Service 35% faster",
+   "serviceTime": 0.35
+  },
+  {
+   "id": "stock",
+   "name": "Stock manager",
+   "wage": 3800,
+   "effect": "Restocks during the day; 30% less spoilage",
+   "restock": true,
+   "spoilage": 0.3
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing assistant",
+   "wage": 3600,
+   "effect": "Campaigns 25% more effective",
+   "campaign": 0.25
+  },
+  {
+   "id": "supervisor",
+   "name": "Store supervisor",
+   "wage": 5500,
+   "effect": "Other staff 15% more productive; can run the shop",
+   "lead": 0.15
+  }
+ ],
+ "names": [
+  "Amara Finch",
+  "Leo Varga",
+  "Hettie Sund",
+  "Omar Quill",
+  "Priya Dunmore",
+  "Jonas Pike",
+  "Tilda Rowe",
+  "Kit Abara",
+  "Mei Harrow",
+  "Rafael Stroud",
+  "Una Beck",
+  "Farid Lowe",
+  "Greta Moss",
+  "Ivo Tarrant",
+  "Sana Whitlock",
+  "Benji Croft",
+  "Odette Lyle",
+  "Marek Swann",
+  "Nia Coble",
+  "Percy Vane"
+ ],
+ "strengths": [
+  {
+   "id": "quick",
+   "name": "Quick hands",
+   "productivity": 0.12
+  },
+  {
+   "id": "warm",
+   "name": "Remembers every name",
+   "service": 2
+  },
+  {
+   "id": "tidy",
+   "name": "Cannot pass a crumb",
+   "clean": 1.5
+  },
+  {
+   "id": "steady",
+   "name": "Never rattled",
+   "morale": 0.5
+  },
+  {
+   "id": "thrifty",
+   "name": "Asks for little",
+   "wage": -0.1
+  }
+ ],
+ "weaknesses": [
+  {
+   "id": "slowstart",
+   "name": "Slow to get going",
+   "productivity": -0.1
+  },
+  {
+   "id": "blunt",
+   "name": "A little blunt",
+   "service": -1.5
+  },
+  {
+   "id": "messy",
+   "name": "Leaves a trail",
+   "clean": -1.5
+  },
+  {
+   "id": "restless",
+   "name": "Easily bored",
+   "morale": -0.6
+  },
+  {
+   "id": "proud",
+   "name": "Knows their worth",
+   "wage": 0.12
+  }
+ ]
+}

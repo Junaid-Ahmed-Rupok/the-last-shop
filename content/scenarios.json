@@ -1,0 +1,313 @@
+[
+ {
+  "id": "shoestring",
+  "name": "Shoestring",
+  "text": "Four hundred dollars, no bills, no loan. Grow from almost nothing.",
+  "days": 14,
+  "goals": {
+   "bronze": [
+    [
+     "netWorth",
+     ">=",
+     60000
+    ]
+   ],
+   "silver": [
+    [
+     "netWorth",
+     ">=",
+     120000
+    ]
+   ],
+   "gold": [
+    [
+     "netWorth",
+     ">=",
+     165000
+    ]
+   ]
+  },
+  "goalText": [
+   "Net worth $600",
+   "Net worth $1,200",
+   "Net worth $1,650"
+  ],
+  "setup": {
+   "cash": 40000,
+   "bills": 0,
+   "loan": 0
+  },
+  "modifiers": []
+ },
+ {
+  "id": "noshelf",
+  "name": "No Shelf Space",
+  "text": "Two shelves, and the landlord will not allow another. Choose six products well.",
+  "days": 14,
+  "goals": {
+   "bronze": [
+    [
+     "netWorth",
+     ">=",
+     95000
+    ]
+   ],
+   "silver": [
+    [
+     "netWorth",
+     ">=",
+     135000
+    ]
+   ],
+   "gold": [
+    [
+     "netWorth",
+     ">=",
+     175000
+    ]
+   ]
+  },
+  "goalText": [
+   "Net worth $950",
+   "Net worth $1,350",
+   "Net worth $1,750"
+  ],
+  "setup": {
+   "cash": 120000,
+   "bills": 0,
+   "loan": 0,
+   "shelves": 2,
+   "maxShelves": 2
+  },
+  "modifiers": []
+ },
+ {
+  "id": "pricewar",
+  "name": "Price War",
+  "text": "All three rivals discount for fourteen days. Hold your nerve, or your prices.",
+  "days": 14,
+  "goals": {
+   "bronze": [
+    [
+     "netWorth",
+     ">=",
+     90000
+    ],
+    [
+     "rep",
+     ">=",
+     38
+    ]
+   ],
+   "silver": [
+    [
+     "netWorth",
+     ">=",
+     185000
+    ],
+    [
+     "rep",
+     ">=",
+     48
+    ]
+   ],
+   "gold": [
+    [
+     "netWorth",
+     ">=",
+     235000
+    ],
+    [
+     "rep",
+     ">=",
+     58
+    ]
+   ]
+  },
+  "goalText": [
+   "Net worth $900 and reputation 38",
+   "Net worth $1,850 and reputation 48",
+   "Net worth $2,350 and reputation 58"
+  ],
+  "setup": {
+   "cash": 130000,
+   "bills": 0,
+   "loan": 0
+  },
+  "modifiers": [
+   {
+    "k": "rival",
+    "target": "all",
+    "v": 0.88,
+    "days": 14
+   },
+   {
+    "k": "tolerance",
+    "target": "all",
+    "v": -0.07,
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "perishables",
+  "name": "Perishables Only",
+  "text": "Bread, milk, eggs and juice. Everything you own is quietly going off.",
+  "days": 10,
+  "goals": {
+   "bronze": [
+    [
+     "netWorth",
+     ">=",
+     45000
+    ]
+   ],
+   "silver": [
+    [
+     "netWorth",
+     ">=",
+     70000
+    ]
+   ],
+   "gold": [
+    [
+     "netWorth",
+     ">=",
+     95000
+    ]
+   ]
+  },
+  "goalText": [
+   "Net worth $450",
+   "Net worth $700",
+   "Net worth $950"
+  ],
+  "setup": {
+   "cash": 80000,
+   "bills": 0,
+   "loan": 0,
+   "shelves": 3,
+   "products": [
+    "bread",
+    "milk",
+    "eggs",
+    "juice"
+   ],
+   "stock": {}
+  },
+  "modifiers": [
+   {
+    "k": "demand",
+    "target": "Food",
+    "v": 1,
+    "days": 10
+   }
+  ]
+ },
+ {
+  "id": "badrep",
+  "name": "Bad Reputation",
+  "text": "Reputation 10. The last owner sold “vintage” eggs. Win the street back.",
+  "days": 21,
+  "goals": {
+   "bronze": [
+    [
+     "rep",
+     ">=",
+     35
+    ]
+   ],
+   "silver": [
+    [
+     "rep",
+     ">=",
+     50
+    ],
+    [
+     "netWorth",
+     ">=",
+     200000
+    ]
+   ],
+   "gold": [
+    [
+     "rep",
+     ">=",
+     63
+    ],
+    [
+     "netWorth",
+     ">=",
+     330000
+    ]
+   ]
+  },
+  "goalText": [
+   "Reputation 35",
+   "Reputation 50 and net worth $2,000",
+   "Reputation 63 and net worth $3,300"
+  ],
+  "setup": {
+   "cash": 150000,
+   "bills": 0,
+   "loan": 0,
+   "rep": 10
+  },
+  "modifiers": []
+ },
+ {
+  "id": "festival",
+  "name": "Festival Rush",
+  "text": "Seven days, triple demand and only two suppliers still answering the phone.",
+  "days": 7,
+  "goals": {
+   "bronze": [
+    [
+     "netWorth",
+     ">=",
+     160000
+    ]
+   ],
+   "silver": [
+    [
+     "netWorth",
+     ">=",
+     240000
+    ]
+   ],
+   "gold": [
+    [
+     "netWorth",
+     ">=",
+     315000
+    ]
+   ]
+  },
+  "goalText": [
+   "Net worth $1,600",
+   "Net worth $2,400",
+   "Net worth $3,150"
+  ],
+  "setup": {
+   "cash": 90000,
+   "bills": 0,
+   "loan": 0,
+   "rep": 50,
+   "suppliers": [
+    "marlow",
+    "greenhollow"
+   ],
+   "unlocks": [
+    "staff",
+    "seasonal"
+   ]
+  },
+  "modifiers": [
+   {
+    "k": "visitors",
+    "v": 3,
+    "days": 7
+   }
+  ]
+ }
+]

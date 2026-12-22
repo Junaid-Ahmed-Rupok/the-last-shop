@@ -1,0 +1,280 @@
+{
+ "types": [
+  {
+   "id": "budget",
+   "name": "Budget shopper",
+   "share": 20,
+   "budget": 1400,
+   "tolerance": 0.98,
+   "sensitivity": 9,
+   "patience": 26,
+   "substitute": 0.5,
+   "behaviour": "Switches to a cheaper substitute",
+   "look": {
+    "body": "#7d8b6a",
+    "shape": "coat",
+    "hat": "beanie",
+    "prop": "tote"
+   }
+  },
+  {
+   "id": "regular",
+   "name": "Regular",
+   "share": 24,
+   "budget": 2500,
+   "tolerance": 1.15,
+   "sensitivity": 6,
+   "patience": 28,
+   "substitute": 0.5,
+   "behaviour": "Wants the same few items every visit",
+   "look": {
+    "body": "#4f7290",
+    "shape": "coat",
+    "hat": "none",
+    "prop": "basket"
+   }
+  },
+  {
+   "id": "impulse",
+   "name": "Impulse buyer",
+   "share": 14,
+   "budget": 2200,
+   "tolerance": 1.3,
+   "sensitivity": 4,
+   "patience": 22,
+   "substitute": 0.5,
+   "behaviour": "Adds items displayed near the checkout",
+   "look": {
+    "body": "#d0783c",
+    "shape": "jumper",
+    "hat": "curl",
+    "prop": "headphones"
+   }
+  },
+  {
+   "id": "bargain",
+   "name": "Bargain hunter",
+   "share": 12,
+   "budget": 1800,
+   "tolerance": 0.95,
+   "sensitivity": 10,
+   "patience": 30,
+   "substitute": 0.5,
+   "behaviour": "Responds strongly to promotions",
+   "look": {
+    "body": "#a4633f",
+    "shape": "jumper",
+    "hat": "cap",
+    "prop": "list"
+   }
+  },
+  {
+   "id": "luxury",
+   "name": "Luxury shopper",
+   "share": 5,
+   "budget": 9000,
+   "tolerance": 1.45,
+   "sensitivity": 3,
+   "patience": 20,
+   "substitute": 0.5,
+   "behaviour": "Judges lighting, decoration and cleanliness",
+   "look": {
+    "body": "#5d3a5e",
+    "shape": "dress",
+    "hat": "wide",
+    "prop": "bag"
+   }
+  },
+  {
+   "id": "impatient",
+   "name": "Impatient",
+   "share": 11,
+   "budget": 2500,
+   "tolerance": 1.15,
+   "sensitivity": 6,
+   "patience": 9,
+   "substitute": 0.5,
+   "behaviour": "Leaves a queue early",
+   "look": {
+    "body": "#39424e",
+    "shape": "suit",
+    "hat": "none",
+    "prop": "phone"
+   }
+  },
+  {
+   "id": "loyal",
+   "name": "Loyal",
+   "share": 9,
+   "budget": 3200,
+   "tolerance": 1.25,
+   "sensitivity": 5,
+   "patience": 34,
+   "substitute": 0.5,
+   "behaviour": "Forgives one bad visit; recommends the shop",
+   "look": {
+    "body": "#9b3f45",
+    "shape": "dress",
+    "hat": "bun",
+    "prop": "basket"
+   }
+  },
+  {
+   "id": "difficult",
+   "name": "Difficult",
+   "share": 5,
+   "budget": 2500,
+   "tolerance": 1.05,
+   "sensitivity": 7,
+   "patience": 16,
+   "substitute": 0.5,
+   "behaviour": "May start a refund or complaint choice",
+   "look": {
+    "body": "#6b6358",
+    "shape": "suit",
+    "hat": "flat",
+    "prop": "umbrella"
+   }
+  }
+ ],
+ "interactions": [
+  {
+   "id": "refund",
+   "types": [
+    "difficult"
+   ],
+   "chance": 0.4,
+   "needsPurchase": true,
+   "text": "“This is not what I expected. I want my money back.”",
+   "choices": [
+    {
+     "label": "Refund it",
+     "hint": "Costs the price of the item; they leave satisfied",
+     "refund": true,
+     "service": 12
+    },
+    {
+     "label": "Listen, then offer an exchange",
+     "hint": "Takes five minutes at the till; usually works",
+     "minutes": 5,
+     "chance": 0.65,
+     "service": 8,
+     "fail": -8,
+     "default": true
+    },
+    {
+     "label": "Point to the sign: no refunds",
+     "hint": "Free, but word gets around",
+     "service": -20,
+     "rep": -0.6
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "types": [
+    "difficult",
+    "impatient"
+   ],
+   "chance": 0.12,
+   "needsPurchase": false,
+   "text": "“Is there anyone in charge here? I have been overlooked twice.”",
+   "choices": [
+    {
+     "label": "Drop everything and help",
+     "hint": "Four minutes away from the queue",
+     "minutes": 4,
+     "service": 10
+    },
+    {
+     "label": "Apologise and carry on",
+     "hint": "Quick; a mild grumble remains",
+     "service": -3,
+     "default": true
+    },
+    {
+     "label": "Offer a chocolate on the house",
+     "hint": "Costs about $2",
+     "cost": 200,
+     "service": 8
+    }
+   ]
+  },
+  {
+   "id": "coins",
+   "types": [
+    "budget",
+    "bargain"
+   ],
+   "chance": 0.05,
+   "needsPurchase": true,
+   "text": "A small hand spreads coins on the counter. It is a dollar short.",
+   "choices": [
+    {
+     "label": "Let it go",
+     "hint": "Costs $1",
+     "cost": 100,
+     "service": 10,
+     "rep": 0.15
+    },
+    {
+     "label": "Ask them to put something back",
+     "hint": "Fair, a little awkward",
+     "service": -6,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "carry",
+   "types": [
+    "loyal",
+    "regular"
+   ],
+   "chance": 0.035,
+   "needsPurchase": true,
+   "text": "“These bags are heavier than they used to be. Is it still raining out there?”",
+   "choices": [
+    {
+     "label": "Carry them to the corner",
+     "hint": "Six minutes; the queue will wait",
+     "minutes": 6,
+     "service": 10,
+     "rep": 0.2
+    },
+    {
+     "label": "Double-bag and wish them well",
+     "hint": "No time lost",
+     "service": 0,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "types": [
+    "impulse",
+    "luxury",
+    "loyal"
+   ],
+   "chance": 0.04,
+   "needsPurchase": false,
+   "text": "“I have eleven people arriving in an hour and nothing in. Can you put something together?”",
+   "choices": [
+    {
+     "label": "Build a hamper yourself",
+     "hint": "Seven minutes at the till for about $14 profit",
+     "minutes": 7,
+     "income": 1400,
+     "service": 8
+    },
+    {
+     "label": "Point them to the shelves",
+     "hint": "No time lost",
+     "service": -1,
+     "default": true
+    }
+   ]
+  }
+ ]
+}

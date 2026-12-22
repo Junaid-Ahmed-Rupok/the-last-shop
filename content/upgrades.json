@@ -1,0 +1,205 @@
+{
+ "items": [
+  {
+   "id": "shelf",
+   "name": "Extra shelf",
+   "cost": 26000,
+   "kind": "shelf",
+   "effect": "+3 slots"
+  },
+  {
+   "id": "lighting",
+   "name": "Better lighting",
+   "cost": 22000,
+   "kind": "once",
+   "presentation": 0.04,
+   "style": 2,
+   "effect": "+0.04 presentation"
+  },
+  {
+   "id": "checkout1",
+   "name": "Checkout: quick keys",
+   "cost": 30000,
+   "kind": "once",
+   "serviceTime": 0.75,
+   "effect": "25% faster service"
+  },
+  {
+   "id": "checkout2",
+   "name": "Checkout: twin tills",
+   "cost": 65000,
+   "kind": "once",
+   "requires": "checkout1",
+   "serviceTime": 0.55,
+   "effect": "45% faster service"
+  },
+  {
+   "id": "cleaning",
+   "name": "Cleaning routine",
+   "cost": 800,
+   "kind": "daily",
+   "effect": "Prevents the daily cleanliness loss"
+  },
+  {
+   "id": "premises",
+   "name": "Larger premises",
+   "cost": 240000,
+   "kind": "premises",
+   "unlock": "premises",
+   "maxShelves": 16,
+   "rent": 9500,
+   "effect": "Up to 16 shelves; rent rises to $95"
+  },
+  {
+   "id": "bell",
+   "name": "Brass shop bell",
+   "cost": 6000,
+   "kind": "decor",
+   "affects": {
+    "regular": 0.03,
+    "loyal": 0.03
+   },
+   "style": 0.5,
+   "effect": "Regular and loyal customers buy a little more readily"
+  },
+  {
+   "id": "plants",
+   "name": "Window plants",
+   "cost": 9000,
+   "kind": "decor",
+   "visitors": 1.015,
+   "affects": {},
+   "style": 1,
+   "effect": "1.5% more visitors"
+  },
+  {
+   "id": "chalkboard",
+   "name": "Chalkboard of offers",
+   "cost": 7500,
+   "kind": "decor",
+   "affects": {
+    "bargain": 0.06,
+    "budget": 0.04
+   },
+   "style": 0.3,
+   "effect": "Bargain hunters and budget shoppers buy more readily"
+  },
+  {
+   "id": "bench",
+   "name": "Waiting bench",
+   "cost": 11000,
+   "kind": "decor",
+   "patience": 6,
+   "affects": {},
+   "style": 0.6,
+   "effect": "Everyone waits six minutes longer in a queue"
+  },
+  {
+   "id": "rug",
+   "name": "Woven rug",
+   "cost": 14000,
+   "kind": "decor",
+   "affects": {
+    "luxury": 0.05,
+    "loyal": 0.02
+   },
+   "style": 1.2,
+   "effect": "Luxury shoppers feel more at home"
+  },
+  {
+   "id": "chandelier",
+   "name": "Paper chandelier",
+   "cost": 40000,
+   "kind": "decor",
+   "affects": {
+    "luxury": 0.12
+   },
+   "style": 3,
+   "effect": "A strong effect on luxury shoppers only"
+  },
+  {
+   "id": "sweetjars",
+   "name": "Counter sweet jars",
+   "cost": 12000,
+   "kind": "decor",
+   "impulse": 0.08,
+   "affects": {
+    "impulse": 0.03
+   },
+   "style": 0.5,
+   "effect": "More impulse purchases at the till"
+  },
+  {
+   "id": "radio",
+   "name": "Old valve radio",
+   "cost": 16000,
+   "kind": "decor",
+   "service": 1.5,
+   "affects": {},
+   "style": 0.8,
+   "effect": "+1.5 service for every customer"
+  },
+  {
+   "id": "noticeboard",
+   "name": "Community notice board",
+   "cost": 8500,
+   "kind": "decor",
+   "visitors": 1.01,
+   "affects": {
+    "regular": 0.02,
+    "loyal": 0.03
+   },
+   "style": 0.4,
+   "effect": "1% more visitors; locals buy more readily"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "leaflets",
+   "name": "Leaflets",
+   "cost": 1200,
+   "visitors": 1.15,
+   "text": "+15% visitors today"
+  },
+  {
+   "id": "poster",
+   "name": "Bus-stop posters",
+   "cost": 3000,
+   "visitors": 1.18,
+   "carry": 1.08,
+   "carryDays": 2,
+   "text": "+18% today, +8% for two days after"
+  },
+  {
+   "id": "tasting",
+   "name": "Tasting table",
+   "cost": 2600,
+   "visitors": 1.08,
+   "demand": {
+    "target": "Food",
+    "v": 1.5
+   },
+   "tolerance": 0.05,
+   "service": 2,
+   "text": "+8% visitors who mostly want food and are readier to buy it"
+  },
+  {
+   "id": "loyaltycards",
+   "name": "Loyalty card drive",
+   "cost": 2200,
+   "visitors": 1.02,
+   "loyalty": 6,
+   "text": "Barely moves today; builds repeat visits for weeks"
+  },
+  {
+   "id": "gala",
+   "name": "Late opening evening",
+   "cost": 7000,
+   "visitors": 1.45,
+   "cleanliness": -8,
+   "service": -3,
+   "minutes": 90,
+   "text": "+45% visitors and 90 extra minutes, but a tired, messier shop"
+  }
+ ]
+}

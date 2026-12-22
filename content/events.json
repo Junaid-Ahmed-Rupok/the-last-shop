@@ -1,0 +1,2267 @@
+[
+ {
+  "id": "heat_soda",
+  "title": "A dry, bright spell",
+  "tone": "good",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 2,
+  "text": "The pavement is warm by nine. Everyone who passes the window is fanning themselves with something.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Fill a bucket with ice",
+    "hint": "$12 for ice; cold drinks sell even faster",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1200,
+      "label": "Ice"
+     },
+     {
+      "k": "demand",
+      "target": "soda",
+      "v": 1.3,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "label": "Leave them on the shelf",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "soda",
+    "v": 2,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "viral_tape",
+  "title": "The tape thing",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    3
+   ]
+  ],
+  "weight": 7,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 3,
+  "text": "A video of a child mending an umbrella with coloured tape has been seen four million times. The bus queue is discussing technique.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Make a display of it",
+    "hint": "Free, but takes an hour from the till: service suffers today",
+    "effects": [
+     {
+      "k": "demand",
+      "target": "tape",
+      "v": 1.4,
+      "days": 3
+     },
+     {
+      "k": "service",
+      "v": -3,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Just keep it in stock",
+    "hint": "Nothing to pay",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "tape",
+    "v": 4,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "viral_notebook",
+  "title": "Everyone is journaling",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    3
+   ]
+  ],
+  "weight": 7,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 3,
+  "text": "A quiet podcast has persuaded half of Bellweather to write three pages before breakfast.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Sponsor a morning writing table",
+    "hint": "$25; draws people in and ties up a corner",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -2500,
+      "label": "Writing table"
+     },
+     {
+      "k": "visitors",
+      "v": 1.08,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "label": "Let it pass by itself",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "Stationery",
+    "v": 2.2,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "school_fair",
+  "title": "School fair",
+  "tone": "good",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 2,
+  "durationDays": 1,
+  "text": "Forty posters have gone up, all of them hand-lettered, most of them spelling “raffle” correctly.",
+  "warning": "The school fair is in two days: food and stationery will be wanted.",
+  "choices": [
+   {
+    "label": "Donate a raffle prize",
+    "hint": "$18; people remember who gave",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1800,
+      "label": "Raffle prize"
+     },
+     {
+      "k": "rep",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "label": "Put a leaflet in the hall",
+    "hint": "$8; a few more visitors",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -800,
+      "label": "Hall leaflet"
+     },
+     {
+      "k": "visitors",
+      "v": 1.06,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Wish them luck",
+    "hint": "Free",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "Stationery",
+    "v": 1.7,
+    "days": 1
+   },
+   {
+    "k": "demand",
+    "target": "Food",
+    "v": 1.2,
+    "days": 1
+   }
+  ]
+ },
+ {
+  "id": "street_music",
+  "title": "Street musicians",
+  "tone": "good",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "A cellist and somebody with a very small drum have set up outside.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Bring them tea",
+    "hint": "$4; they will stay all afternoon",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -400,
+      "label": "Tea for two"
+     },
+     {
+      "k": "visitors",
+      "v": 1.05,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Ask for something quieter",
+    "hint": "Calmer shop, fewer onlookers",
+    "effects": [
+     {
+      "k": "visitors",
+      "v": 0.93,
+      "days": 1
+     },
+     {
+      "k": "service",
+      "v": 3,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Leave the door open",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 1.12,
+    "days": 1
+   }
+  ]
+ },
+ {
+  "id": "delay_pinch",
+  "title": "Van in a ditch",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 1,
+  "durationDays": 2,
+  "text": "Rufus Pinchbeck rings. The van is fine. The van is, however, in a ditch.",
+  "warning": "Heavy mud on the depot road: Pinchbeck deliveries look doubtful.",
+  "choices": [
+   {
+    "label": "Send Rufus a flask of soup",
+    "hint": "$6; he will not forget it",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -600,
+      "label": "Soup"
+     },
+     {
+      "k": "rel",
+      "target": "pinchbeck",
+      "v": 8
+     }
+    ]
+   },
+   {
+    "label": "Tell him to sort it out",
+    "hint": "Free; he sulks but hurries",
+    "effects": [
+     {
+      "k": "reliability",
+      "target": "pinchbeck",
+      "v": 0.2,
+      "days": 2
+     },
+     {
+      "k": "rel",
+      "target": "pinchbeck",
+      "v": -6
+     }
+    ]
+   },
+   {
+    "label": "Order elsewhere",
+    "hint": "No cost now",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "reliability",
+    "target": "pinchbeck",
+    "v": -0.45,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "road_works",
+  "title": "Road works",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 2,
+  "durationDays": 3,
+  "text": "The council has found something interesting under the road and invited eleven men to look at it.",
+  "warning": "Road works start in two days: fewer visitors and shaky deliveries.",
+  "choices": [
+   {
+    "label": "Put up a signboard detour",
+    "hint": "$35; wins back half the lost visitors",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3500,
+      "label": "Detour signs"
+     },
+     {
+      "k": "visitors",
+      "v": 1.09,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "label": "Sell tea to the crew",
+    "hint": "Eats into your time, but they buy",
+    "effects": [
+     {
+      "k": "demand",
+      "target": "tea",
+      "v": 1.8,
+      "days": 3
+     },
+     {
+      "k": "demand",
+      "target": "crisps",
+      "v": 1.5,
+      "days": 3
+     },
+     {
+      "k": "service",
+      "v": -2,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "label": "Wait it out",
+    "hint": "No cost; a quiet few days",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 0.84,
+    "days": 3
+   },
+   {
+    "k": "reliability",
+    "target": "all",
+    "v": -0.12,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "power_cut",
+  "title": "Power cut",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 8,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "The lights go, then the fridge, then the hum you had stopped noticing.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Hire a generator",
+    "hint": "$55; trade as normal",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -5500,
+      "label": "Generator hire"
+     }
+    ]
+   },
+   {
+    "label": "Pack the fridge with ice",
+    "hint": "$14; lose a quarter of the milk and eggs, fewer visitors",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1400,
+      "label": "Ice"
+     },
+     {
+      "k": "stock",
+      "target": "milk",
+      "v": 0.25
+     },
+     {
+      "k": "stock",
+      "target": "eggs",
+      "v": 0.25
+     },
+     {
+      "k": "visitors",
+      "v": 0.88,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Candles and good humour",
+    "hint": "Free; lose 60% of milk, people find it charming",
+    "effects": [
+     {
+      "k": "stock",
+      "target": "milk",
+      "v": 0.6
+     },
+     {
+      "k": "visitors",
+      "v": 0.85,
+      "days": 1
+     },
+     {
+      "k": "service",
+      "v": 4,
+      "days": 1
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "fridge_fault",
+  "title": "The fridge clicks",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    5
+   ]
+  ],
+  "weight": 8,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "The fridge has started clicking. It does not sound like a happy click.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Call the engineer",
+    "hint": "$70 today, and it is done",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -7000,
+      "label": "Fridge repair"
+     }
+    ]
+   },
+   {
+    "label": "Mend it with a kitchen manual",
+    "hint": "$12; two in three it holds",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1200,
+      "label": "Fridge parts"
+     }
+    ],
+    "chance": 0.66,
+    "lose": [
+     {
+      "k": "stock",
+      "target": "milk",
+      "v": 1
+     },
+     {
+      "k": "stock",
+      "target": "eggs",
+      "v": 0.5
+     }
+    ],
+    "loseText": "It stopped at noon. The milk went with it."
+   },
+   {
+    "label": "Thump it",
+    "hint": "Free; one in three it holds",
+    "effects": [],
+    "chance": 0.34,
+    "lose": [
+     {
+      "k": "stock",
+      "target": "milk",
+      "v": 1
+     },
+     {
+      "k": "stock",
+      "target": "eggs",
+      "v": 0.7
+     },
+     {
+      "k": "clean",
+      "v": -10
+     }
+    ],
+    "loseText": "It did not respond to thumping.",
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "storm_small",
+  "title": "Gale warning",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 1,
+  "durationDays": 1,
+  "text": "Slates are lifting along Tanner’s Row. The awning is making a noise like applause.",
+  "warning": "A gale is forecast for tomorrow. Expect few visitors; the awning is at risk.",
+  "choices": [
+   {
+    "label": "Take the awning down",
+    "hint": "An hour lost; nothing broken",
+    "effects": [
+     {
+      "k": "service",
+      "v": -2,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Rope it and hope",
+    "hint": "$9 of rope; three in four it holds",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -900,
+      "label": "Rope"
+     }
+    ],
+    "chance": 0.75,
+    "lose": [
+     {
+      "k": "cash",
+      "v": -6000,
+      "label": "Awning repair"
+     }
+    ],
+    "loseText": "The awning has emigrated."
+   },
+   {
+    "label": "Leave it",
+    "hint": "Free; even odds",
+    "effects": [],
+    "chance": 0.5,
+    "lose": [
+     {
+      "k": "cash",
+      "v": -6000,
+      "label": "Awning repair"
+     }
+    ],
+    "loseText": "The awning has emigrated.",
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 0.72,
+    "days": 1
+   }
+  ]
+ },
+ {
+  "id": "shortage_coffee",
+  "title": "Coffee shortage",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 2,
+  "durationDays": 4,
+  "text": "A frost half a world away has made every coffee supplier suddenly philosophical.",
+  "warning": "Coffee prices are expected to jump in two days.",
+  "choices": [
+   {
+    "label": "Hold your shelf price in public",
+    "hint": "People notice; the margin is yours to lose",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Suggest tea with a sign",
+    "hint": "Free; moves some demand across",
+    "effects": [
+     {
+      "k": "demand",
+      "target": "tea",
+      "v": 1.6,
+      "days": 4
+     },
+     {
+      "k": "demand",
+      "target": "coffee",
+      "v": 0.75,
+      "days": 4
+     }
+    ]
+   },
+   {
+    "label": "Say nothing",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "cost",
+    "target": "coffee",
+    "v": 1.35,
+    "days": 4
+   },
+   {
+    "k": "demand",
+    "target": "coffee",
+    "v": 1.2,
+    "days": 4
+   }
+  ]
+ },
+ {
+  "id": "shortage_eggs",
+  "title": "Not enough eggs",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 3,
+  "text": "The hens are on some kind of strike. Nobody has seen their demands.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Ask Tobias for a private box",
+    "hint": "Uses up goodwill; eggs at normal cost",
+    "effects": [
+     {
+      "k": "cost",
+      "target": "eggs",
+      "v": 0.72,
+      "days": 3
+     },
+     {
+      "k": "rel",
+      "target": "greenhollow",
+      "v": -7
+     }
+    ]
+   },
+   {
+    "label": "Limit two per customer",
+    "hint": "Fair, slightly cross queue",
+    "effects": [
+     {
+      "k": "service",
+      "v": -2,
+      "days": 2
+     },
+     {
+      "k": "rep",
+      "v": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Carry on",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "cost",
+    "target": "eggs",
+    "v": 1.4,
+    "days": 3
+   },
+   {
+    "k": "demand",
+    "target": "eggs",
+    "v": 1.3,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "flour_glut",
+  "title": "Flour is cheap",
+  "tone": "good",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 4,
+  "text": "A record harvest. Bakers are smiling in a way that suggests they have not yet raised their prices.",
+  "warning": null,
+  "choices": [],
+  "effects": [
+   {
+    "k": "cost",
+    "target": "bread",
+    "v": 0.78,
+    "days": 4
+   }
+  ]
+ },
+ {
+  "id": "household_glut",
+  "title": "Warehouse clearance",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    3
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 3,
+  "text": "Somebody ordered soap by the tonne when they meant by the box.",
+  "warning": null,
+  "choices": [],
+  "effects": [
+   {
+    "k": "cost",
+    "target": "Household",
+    "v": 0.82,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "hutch_sale",
+  "title": "Penny Hutch goes loud",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    6
+   ],
+   [
+    "flag:truce",
+    "==",
+    0
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 1,
+  "durationDays": 3,
+  "text": "Orange banners across the road. Dale Crickmore is personally handing out balloons.",
+  "warning": "Penny Hutch is planning a sale: food will be cheap across the road.",
+  "choices": [
+   {
+    "label": "Match them on bread and milk",
+    "hint": "Costs margin, holds your visitors",
+    "effects": [
+     {
+      "k": "tolerance",
+      "target": "bread",
+      "v": 0.12,
+      "days": 3
+     },
+     {
+      "k": "tolerance",
+      "target": "milk",
+      "v": 0.12,
+      "days": 3
+     },
+     {
+      "k": "cash",
+      "v": -2000,
+      "label": "Price matching"
+     }
+    ]
+   },
+   {
+    "label": "Compete on kindness",
+    "hint": "Slower till, warmer shop",
+    "effects": [
+     {
+      "k": "service",
+      "v": 4,
+      "days": 3
+     },
+     {
+      "k": "visitors",
+      "v": 0.97,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "label": "Ignore the balloons",
+    "hint": "No cost; some people will drift",
+    "effects": [
+     {
+      "k": "visitors",
+      "v": 0.93,
+      "days": 3
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "rival",
+    "target": "hutch",
+    "v": 0.88,
+    "days": 3
+   },
+   {
+    "k": "tolerance",
+    "target": "Food",
+    "v": -0.05,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "verrell_evening",
+  "title": "An evening at Maison Verrell",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    8
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 2,
+  "text": "Isolde Verrell is hosting a tasting by candlelight. The invitations are thicker than your walls.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Go, and be charming",
+    "hint": "$20 for a decent gift; you meet people",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -2000,
+      "label": "Gift"
+     },
+     {
+      "k": "standing",
+      "target": "isolde",
+      "v": 1
+     },
+     {
+      "k": "rep",
+      "v": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Hold a biscuit evening of your own",
+    "hint": "$30; loud, crumbly, well attended",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3000,
+      "label": "Biscuits"
+     },
+     {
+      "k": "visitors",
+      "v": 1.12,
+      "days": 1
+     },
+     {
+      "k": "clean",
+      "v": -8
+     }
+    ]
+   },
+   {
+    "label": "Stay in",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "Luxury",
+    "v": 0.6,
+    "days": 2
+   },
+   {
+    "k": "visitors",
+    "v": 0.96,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "inspection",
+  "title": "Hygiene inspection",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    6
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 2,
+  "durationDays": 1,
+  "text": "A man with a clipboard is looking at the skirting board as though it owes him money.",
+  "warning": "The hygiene inspector is on Tanner’s Row in two days. A clean shop has nothing to fear.",
+  "choices": [
+   {
+    "label": "Scrub until midnight",
+    "hint": "$22 of cleaning; passes with praise",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -2200,
+      "label": "Deep clean"
+     },
+     {
+      "k": "clean",
+      "v": 35
+     },
+     {
+      "k": "rep",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "label": "Show him round as it is",
+    "hint": "Passes if the shop is clean (60 or more)",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 1
+     }
+    ],
+    "need": [
+     "clean",
+     ">=",
+     60
+    ],
+    "lose": [
+     {
+      "k": "cash",
+      "v": -6000,
+      "label": "Hygiene fine"
+     },
+     {
+      "k": "rep",
+      "v": -1.5
+     }
+    ],
+    "loseText": "He wrote for a long time.",
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "bad_review",
+  "title": "A one-star review",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    5
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 2,
+  "text": "“Bought a bulb. It was dark at home so I could not tell if it worked. One star.” It has been shared a great deal.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Reply with grace and a free bulb",
+    "hint": "$7; readers warm to you",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -700,
+      "label": "Replacement bulb"
+     },
+     {
+      "k": "rep",
+      "v": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Reply with wit",
+    "hint": "Half of readers laugh; half do not",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 1.5
+     }
+    ],
+    "chance": 0.5,
+    "lose": [
+     {
+      "k": "rep",
+      "v": -1.8
+     }
+    ],
+    "loseText": "The joke did not travel."
+   },
+   {
+    "label": "Leave it",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 0.94,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "good_review",
+  "title": "A kind column",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "rep",
+    ">=",
+    50
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 2,
+  "text": "The Bellweather Echo has printed six lines about you between a lost cat and a found cat.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Frame it in the window",
+    "hint": "Free; looks a bit pleased with itself",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 0.6
+     }
+    ],
+    "default": true
+   },
+   {
+    "label": "Buy a small advert to follow it",
+    "hint": "$28; extends the effect",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -2800,
+      "label": "Echo advert"
+     },
+     {
+      "k": "visitors",
+      "v": 1.08,
+      "days": 3
+     }
+    ]
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 1.12,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "rent_notice",
+  "title": "A letter about rent",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    9
+   ],
+   [
+    "flag:lease_signed",
+    "==",
+    0
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 25,
+  "warningDays": 2,
+  "durationDays": 1,
+  "text": "Costs are rising, writes Mr Dray, in handwriting that slopes away from responsibility.",
+  "warning": "Mr Dray is reviewing rents this week.",
+  "choices": [
+   {
+    "label": "Pay the increase",
+    "hint": "Rent rises $6 a day from now on",
+    "effects": [
+     {
+      "k": "rent",
+      "v": 600
+     }
+    ],
+    "default": true
+   },
+   {
+    "label": "Offer to repair the gutter instead",
+    "hint": "$60 now, no increase",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -6000,
+      "label": "Gutter repair"
+     },
+     {
+      "k": "standing",
+      "target": "dray",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "label": "Argue it",
+    "hint": "Even odds: no increase, or $9 a day",
+    "effects": [
+     {
+      "k": "standing",
+      "target": "dray",
+      "v": -1
+     }
+    ],
+    "chance": 0.5,
+    "lose": [
+     {
+      "k": "rent",
+      "v": 900
+     }
+    ],
+    "loseText": "He had a second letter ready."
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "new_flats",
+  "title": "New flats finished",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    8
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 40,
+  "warningDays": 0,
+  "durationDays": 4,
+  "text": "Forty new letterboxes, and behind each one somebody without any bin bags.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Deliver welcome bundles",
+    "hint": "$32; they come back",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3200,
+      "label": "Welcome bundles"
+     },
+     {
+      "k": "rep",
+      "v": 1.2
+     },
+     {
+      "k": "loyalty",
+      "v": 6
+     }
+    ]
+   },
+   {
+    "label": "Put a poster in the lobby",
+    "hint": "$10",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1000,
+      "label": "Lobby poster"
+     },
+     {
+      "k": "visitors",
+      "v": 1.05,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "label": "Wait for them to find you",
+    "hint": "Free",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "Household",
+    "v": 1.6,
+    "days": 4
+   },
+   {
+    "k": "visitors",
+    "v": 1.06,
+    "days": 4
+   }
+  ]
+ },
+ {
+  "id": "bus_route",
+  "title": "The bus stop moves",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    10
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 40,
+  "warningDays": 0,
+  "durationDays": 5,
+  "text": "The number 9 now stops almost at your door. The number 9 is surprised too.",
+  "warning": null,
+  "choices": [],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 1.08,
+    "days": 5
+   },
+   {
+    "k": "demand",
+    "target": "juice",
+    "v": 1.3,
+    "days": 5
+   }
+  ]
+ },
+ {
+  "id": "bus_cut",
+  "title": "No buses",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    7
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 1,
+  "durationDays": 2,
+  "text": "A strike, a rally and a man with a megaphone who has lost his place.",
+  "warning": "Bus drivers may strike tomorrow.",
+  "choices": [
+   {
+    "label": "Take the pickets some coffee",
+    "hint": "$10; they are locals too",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1000,
+      "label": "Coffee"
+     },
+     {
+      "k": "rep",
+      "v": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Open early for walkers",
+    "hint": "Tiring; wins some back",
+    "effects": [
+     {
+      "k": "visitors",
+      "v": 1.07,
+      "days": 2
+     },
+     {
+      "k": "morale",
+      "v": -6
+     },
+     {
+      "k": "service",
+      "v": -1,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "label": "A quiet couple of days",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 0.86,
+    "days": 2
+   }
+  ]
+ },
+ {
+  "id": "flu",
+  "title": "Everyone has a cold",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 3,
+  "text": "The whole street is sneezing in turn, like bell-ringers.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Put out a hand-gel stand",
+    "hint": "$9; people feel looked after",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -900,
+      "label": "Hand gel"
+     },
+     {
+      "k": "service",
+      "v": 3,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "label": "Stay cheerful, stand back",
+    "hint": "Free",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "tissue",
+    "v": 2.4,
+    "days": 3
+   },
+   {
+    "k": "demand",
+    "target": "tea",
+    "v": 1.6,
+    "days": 3
+   },
+   {
+    "k": "visitors",
+    "v": 0.92,
+    "days": 3
+   }
+  ]
+ },
+ {
+  "id": "film_crew",
+  "title": "A film crew",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    6
+   ]
+  ],
+  "weight": 5,
+  "cooldownDays": 40,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "They need a shop that looks “authentically tired”. You try not to take it personally.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Let them film for the morning",
+    "hint": "$110 fee; a third fewer visitors today",
+    "effects": [
+     {
+      "k": "cash",
+      "v": 11000,
+      "label": "Location fee"
+     },
+     {
+      "k": "visitors",
+      "v": 0.68,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Ask to stay open around them",
+    "hint": "$40 fee; crowds gather, floors suffer",
+    "effects": [
+     {
+      "k": "cash",
+      "v": 4000,
+      "label": "Location fee"
+     },
+     {
+      "k": "visitors",
+      "v": 1.15,
+      "days": 1
+     },
+     {
+      "k": "clean",
+      "v": -15
+     }
+    ]
+   },
+   {
+    "label": "Decline",
+    "hint": "An ordinary day",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "grant",
+  "title": "A small grant",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    6
+   ],
+   [
+    "rep",
+    ">=",
+    45
+   ]
+  ],
+  "weight": 5,
+  "cooldownDays": 40,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "The Neighbourhood Fund has money left over and a deadline of today.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Apply for repairs",
+    "hint": "$90, spent wisely",
+    "effects": [
+     {
+      "k": "cash",
+      "v": 9000,
+      "label": "Neighbourhood grant"
+     }
+    ],
+    "default": true
+   },
+   {
+    "label": "Apply for a street table",
+    "hint": "$20 and a good deal of thanks",
+    "effects": [
+     {
+      "k": "cash",
+      "v": 2000,
+      "label": "Neighbourhood grant"
+     },
+     {
+      "k": "rep",
+      "v": 2
+     }
+    ]
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "mice",
+  "title": "Something in the skirting",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    5
+   ],
+   [
+    "clean",
+    "<",
+    55
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "A very small customer has been in overnight and left without paying.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Call Mr Trapp",
+    "hint": "$38; gone by lunch",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3800,
+      "label": "Pest control"
+     }
+    ]
+   },
+   {
+    "label": "Borrow the Palmquist cat",
+    "hint": "Free; one in two, and hair everywhere",
+    "effects": [
+     {
+      "k": "clean",
+      "v": -5
+     }
+    ],
+    "chance": 0.5,
+    "lose": [
+     {
+      "k": "stock",
+      "target": "Food",
+      "v": 0.12
+     },
+     {
+      "k": "rep",
+      "v": -1
+     }
+    ],
+    "loseText": "The cat made friends with it."
+   },
+   {
+    "label": "Seal the food and scrub",
+    "hint": "Slower service today",
+    "effects": [
+     {
+      "k": "clean",
+      "v": 15
+     },
+     {
+      "k": "service",
+      "v": -4,
+      "days": 1
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "stock",
+    "target": "Food",
+    "v": 0.06
+   }
+  ]
+ },
+ {
+  "id": "lost_wallet",
+  "title": "A wallet by the crisps",
+  "tone": "good",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "Brown leather, a library card and rather a lot of money.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Walk it round yourself",
+    "hint": "An hour away; service suffers a little",
+    "effects": [
+     {
+      "k": "service",
+      "v": -2,
+      "days": 1
+     },
+     {
+      "k": "rep",
+      "v": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Hold it at the till",
+    "hint": "Free; somebody will come",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 0.4
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "charity",
+  "title": "Collection tins",
+  "tone": "neutral",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "The lifeboat people would like some counter space. Quayside is full of tins already.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Give them the checkout corner",
+    "hint": "Good will; the queue bunches up",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 1
+     },
+     {
+      "k": "service",
+      "v": -2,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "label": "Match donations for a day",
+    "hint": "$24",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -2400,
+      "label": "Matched donations"
+     },
+     {
+      "k": "rep",
+      "v": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Not this time",
+    "hint": "No cost",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "bulk_order",
+  "title": "An office order",
+  "tone": "good",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    5
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "A firm on Quayside needs coffee and tissue for eighty people and has never thought about it before today.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Drop everything and pack it",
+    "hint": "$38 profit; the shop waits",
+    "effects": [
+     {
+      "k": "cash",
+      "v": 3800,
+      "label": "Office order"
+     },
+     {
+      "k": "service",
+      "v": -5,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Offer a weekly arrangement",
+    "hint": "No fee today, steady extra demand",
+    "effects": [
+     {
+      "k": "demand",
+      "target": "coffee",
+      "v": 1.5,
+      "days": 6
+     },
+     {
+      "k": "demand",
+      "target": "tissue",
+      "v": 1.4,
+      "days": 6
+     }
+    ]
+   },
+   {
+    "label": "Too busy",
+    "hint": "An ordinary day",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "heat_wilt",
+  "title": "Too warm for bread",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    4
+   ]
+  ],
+  "weight": 6,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "By eleven the loaves are perspiring.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Turn the fan on them",
+    "hint": "$6 of electricity; people linger",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -600,
+      "label": "Fan"
+     },
+     {
+      "k": "service",
+      "v": 2,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Make croutons",
+    "hint": "Free; amuses people",
+    "effects": [
+     {
+      "k": "rep",
+      "v": 0.4
+     },
+     {
+      "k": "service",
+      "v": -1,
+      "days": 1
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "stock",
+    "target": "bread",
+    "v": 0.3
+   },
+   {
+    "k": "demand",
+    "target": "soda",
+    "v": 1.5,
+    "days": 1
+   },
+   {
+    "k": "demand",
+    "target": "bread",
+    "v": 0.8,
+    "days": 1
+   }
+  ]
+ },
+ {
+  "id": "fuel",
+  "title": "Fuel prices jump",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    8
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 2,
+  "durationDays": 4,
+  "text": "Every supplier has the same letter, with the same paragraph beginning “Regrettably”.",
+  "warning": "Fuel is rising: most wholesale prices go up in two days.",
+  "choices": [
+   {
+    "label": "Buy local while it lasts",
+    "hint": "Greenhollow holds its prices for you",
+    "effects": [
+     {
+      "k": "cost",
+      "target": "Food",
+      "v": 0.95,
+      "days": 4
+     },
+     {
+      "k": "rel",
+      "target": "greenhollow",
+      "v": 4
+     }
+    ]
+   },
+   {
+    "label": "Explain it on a chalkboard",
+    "hint": "Customers accept slightly higher prices",
+    "effects": [
+     {
+      "k": "tolerance",
+      "target": "all",
+      "v": 0.04,
+      "days": 4
+     }
+    ]
+   },
+   {
+    "label": "Absorb it",
+    "hint": "No action",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "cost",
+    "target": "all",
+    "v": 1.08,
+    "days": 4
+   }
+  ]
+ },
+ {
+  "id": "water_leak",
+  "title": "A drip, then a decision",
+  "tone": "bad",
+  "major": true,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    6
+   ]
+  ],
+  "weight": 7,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "Water is coming through the ceiling at a pace you could set a watch by.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Emergency plumber",
+    "hint": "$75; fixed in an hour",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -7500,
+      "label": "Plumber"
+     }
+    ]
+   },
+   {
+    "label": "Buckets and a borrowed ladder",
+    "hint": "$10; stock near the wall gets wet",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1000,
+      "label": "Buckets"
+     },
+     {
+      "k": "stock",
+      "target": "Household",
+      "v": 0.2
+     },
+     {
+      "k": "clean",
+      "v": -10
+     }
+    ]
+   },
+   {
+    "label": "Move the shelves and wait",
+    "hint": "Free; a damp, cluttered day",
+    "effects": [
+     {
+      "k": "visitors",
+      "v": 0.85,
+      "days": 1
+     },
+     {
+      "k": "clean",
+      "v": -18
+     },
+     {
+      "k": "stock",
+      "target": "Stationery",
+      "v": 0.15
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": []
+ },
+ {
+  "id": "market_day",
+  "title": "Farmers’ market",
+  "tone": "neutral",
+  "major": false,
+  "conditions": [],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 1,
+  "durationDays": 1,
+  "text": "Twelve stalls and a goat have taken over the square.",
+  "warning": "A farmers’ market comes to the square tomorrow: more people, less interest in food.",
+  "choices": [
+   {
+    "label": "Rent a stall",
+    "hint": "$30; more reach, less attention in the shop",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3000,
+      "label": "Stall"
+     },
+     {
+      "k": "visitors",
+      "v": 1.15,
+      "days": 1
+     },
+     {
+      "k": "service",
+      "v": -3,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "label": "Put chairs outside",
+    "hint": "Free; people drift in to rest",
+    "effects": [
+     {
+      "k": "visitors",
+      "v": 1.04,
+      "days": 1
+     },
+     {
+      "k": "clean",
+      "v": -4
+     }
+    ],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "visitors",
+    "v": 1.18,
+    "days": 1
+   },
+   {
+    "k": "demand",
+    "target": "Food",
+    "v": 0.75,
+    "days": 1
+   },
+   {
+    "k": "demand",
+    "target": "binbags",
+    "v": 1.6,
+    "days": 1
+   }
+  ]
+ },
+ {
+  "id": "season_turn",
+  "title": "The weather turns",
+  "tone": "neutral",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    12
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 20,
+  "warningDays": 0,
+  "durationDays": 4,
+  "text": "You can smell it: the first day that belongs to the next season.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Dress the window for it",
+    "hint": "$18; the shop looks the part",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -1800,
+      "label": "Window display"
+     },
+     {
+      "k": "visitors",
+      "v": 1.05,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "label": "Change the front page of the ledger",
+    "hint": "Free",
+    "effects": [],
+    "default": true
+   }
+  ],
+  "effects": [
+   {
+    "k": "demand",
+    "target": "Seasonal",
+    "v": 1.6,
+    "days": 4
+   },
+   {
+    "k": "demand",
+    "target": "tea",
+    "v": 1.2,
+    "days": 4
+   }
+  ]
+ },
+ {
+  "id": "till_error",
+  "title": "The till disagrees",
+  "tone": "bad",
+  "major": false,
+  "conditions": [
+   [
+    "day",
+    ">=",
+    5
+   ]
+  ],
+  "weight": 10,
+  "cooldownDays": 12,
+  "warningDays": 0,
+  "durationDays": 1,
+  "text": "The till believes it is 1987 and is charging accordingly.",
+  "warning": null,
+  "choices": [
+   {
+    "label": "Work from paper today",
+    "hint": "Slow but honest",
+    "effects": [
+     {
+      "k": "service",
+      "v": -5,
+      "days": 1
+     }
+    ],
+    "default": true
+   },
+   {
+    "label": "Call the till company",
+    "hint": "$30; fixed by ten",
+    "effects": [
+     {
+      "k": "cash",
+      "v": -3000,
+      "label": "Till repair"
+     }
+    ]
+   }
+  ],
+  "effects": []
+ }
+]

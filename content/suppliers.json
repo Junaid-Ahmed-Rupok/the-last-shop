@@ -1,0 +1,314 @@
+[
+ {
+  "id": "marlow",
+  "name": "Marlow Cash & Carry",
+  "contact": "Bettina Marlow",
+  "bestAt": "The dependable basic: here before you open",
+  "products": [
+   "bread",
+   "milk",
+   "eggs",
+   "coffee",
+   "soda",
+   "crisps",
+   "chocolate",
+   "tea",
+   "soap",
+   "bulbs",
+   "tissue",
+   "binbags",
+   "batteries",
+   "cleaner",
+   "pens",
+   "notebook",
+   "cards",
+   "tape",
+   "lantern",
+   "candles",
+   "giftwrap",
+   "garland",
+   "mug"
+  ],
+  "priceMultiplier": 1,
+  "reliability": 1,
+  "leadTimeDays": 0,
+  "minimumOrder": 0,
+  "relationship": 40,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": false
+  },
+  "personality": {
+   "likes": "prompt",
+   "dislikes": "goodwill",
+   "line": "Pay on time and we will never have a cross word."
+  },
+  "unlock": null
+ },
+ {
+  "id": "pinchbeck",
+  "name": "Pinchbeck Wholesale",
+  "contact": "Rufus Pinchbeck",
+  "bestAt": "Cheapest prices, if the van turns up",
+  "products": [
+   "coffee",
+   "soda",
+   "crisps",
+   "chocolate",
+   "tea",
+   "soap",
+   "bulbs",
+   "tissue",
+   "binbags",
+   "batteries",
+   "cleaner",
+   "pens",
+   "notebook",
+   "tape"
+  ],
+  "priceMultiplier": 0.84,
+  "reliability": 0.74,
+  "leadTimeDays": 1,
+  "minimumOrder": 5000,
+  "relationship": 25,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": false
+  },
+  "personality": {
+   "likes": "volume",
+   "dislikes": "prompt",
+   "line": "It left the depot. Whether it arrives is between it and the road."
+  },
+  "unlock": null
+ },
+ {
+  "id": "swift",
+  "name": "Swift & Daughters",
+  "contact": "Naomi Swift",
+  "bestAt": "Fast: stocks almost everything and delivers during opening hours",
+  "products": [
+   "bread",
+   "milk",
+   "eggs",
+   "coffee",
+   "soda",
+   "crisps",
+   "chocolate",
+   "tea",
+   "soap",
+   "bulbs",
+   "tissue",
+   "binbags",
+   "batteries",
+   "cleaner",
+   "pens",
+   "notebook",
+   "cards",
+   "tape",
+   "honey",
+   "juice",
+   "sketchbook",
+   "shampoo",
+   "toothpaste",
+   "handcream",
+   "razors",
+   "plasters",
+   "charger",
+   "earphones",
+   "desklamp",
+   "usb",
+   "speaker",
+   "lantern",
+   "candles",
+   "giftwrap",
+   "garland",
+   "mug"
+  ],
+  "priceMultiplier": 1.16,
+  "reliability": 0.99,
+  "leadTimeDays": 0,
+  "minimumOrder": 0,
+  "relationship": 30,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": true
+  },
+  "personality": {
+   "likes": "commitment",
+   "dislikes": "volume",
+   "line": "Twenty minutes. Fifteen if the lights are kind."
+  },
+  "unlock": null
+ },
+ {
+  "id": "greenhollow",
+  "name": "Greenhollow Co-op",
+  "contact": "Tobias Reed",
+  "bestAt": "Local and flexible: fresh food keeps a day longer",
+  "products": [
+   "bread",
+   "milk",
+   "eggs",
+   "tea",
+   "honey",
+   "juice"
+  ],
+  "priceMultiplier": 0.95,
+  "reliability": 0.9,
+  "leadTimeDays": 0,
+  "minimumOrder": 0,
+  "relationship": 35,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": false,
+   "freshDays": 1
+  },
+  "personality": {
+   "likes": "goodwill",
+   "dislikes": "volume",
+   "line": "The hens set the schedule. I only drive."
+  },
+  "unlock": null
+ },
+ {
+  "id": "harbour",
+  "name": "Harbour Bulk",
+  "contact": "Magda Ostrow",
+  "bestAt": "Bulk only: very low prices by the dozen",
+  "products": [
+   "coffee",
+   "soda",
+   "crisps",
+   "chocolate",
+   "soap",
+   "tissue",
+   "binbags",
+   "cleaner",
+   "shampoo",
+   "toothpaste"
+  ],
+  "priceMultiplier": 0.76,
+  "reliability": 0.92,
+  "leadTimeDays": 2,
+  "minimumOrder": 22000,
+  "relationship": 20,
+  "terms": {
+   "credit": true,
+   "lot": 12,
+   "midday": false
+  },
+  "personality": {
+   "likes": "volume",
+   "dislikes": "goodwill",
+   "line": "We sell pallets. A box is a rounding error."
+  },
+  "unlock": null
+ },
+ {
+  "id": "volt",
+  "name": "Volt & Vesper",
+  "contact": "Priyanka Vesper",
+  "bestAt": "Specialist in electronics and stationery",
+  "products": [
+   "bulbs",
+   "batteries",
+   "pens",
+   "notebook",
+   "tape",
+   "sketchbook",
+   "charger",
+   "earphones",
+   "desklamp",
+   "usb",
+   "speaker"
+  ],
+  "priceMultiplier": 0.93,
+  "reliability": 0.95,
+  "leadTimeDays": 1,
+  "minimumOrder": 4000,
+  "relationship": 25,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": false
+  },
+  "personality": {
+   "likes": "commitment",
+   "dislikes": "goodwill",
+   "line": "If it has a plug or a nib, I have tested it."
+  },
+  "unlock": null
+ },
+ {
+  "id": "lather",
+  "name": "Lather Lane Supplies",
+  "contact": "Osric Bell",
+  "bestAt": "Specialist in personal care and cleaning",
+  "products": [
+   "soap",
+   "cleaner",
+   "shampoo",
+   "toothpaste",
+   "handcream",
+   "razors",
+   "plasters"
+  ],
+  "priceMultiplier": 0.92,
+  "reliability": 0.94,
+  "leadTimeDays": 1,
+  "minimumOrder": 3000,
+  "relationship": 30,
+  "terms": {
+   "credit": false,
+   "lot": 1,
+   "midday": false
+  },
+  "personality": {
+   "likes": "prompt",
+   "dislikes": "volume",
+   "line": "Everything smells faintly of lavender. Including me."
+  },
+  "unlock": null
+ },
+ {
+  "id": "hartwell",
+  "name": "Hartwell Fine Goods",
+  "contact": "Celestine Hartwell",
+  "bestAt": "Premium: luxury and festival goods",
+  "products": [
+   "cards",
+   "handcream",
+   "lantern",
+   "candles",
+   "giftwrap",
+   "garland",
+   "mug",
+   "perfume",
+   "scarf",
+   "truffles",
+   "fountainpen"
+  ],
+  "priceMultiplier": 0.95,
+  "reliability": 0.98,
+  "leadTimeDays": 1,
+  "minimumOrder": 9000,
+  "relationship": 20,
+  "terms": {
+   "credit": true,
+   "lot": 1,
+   "midday": false,
+   "quality": 0.03
+  },
+  "personality": {
+   "likes": "goodwill",
+   "dislikes": "prompt",
+   "line": "We do not deliver boxes. We make introductions."
+  },
+  "unlock": "premium"
+ }
+]

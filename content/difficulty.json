@@ -1,0 +1,41 @@
+[
+ {
+  "id": "relaxed",
+  "name": "Relaxed",
+  "visitors": 77,
+  "dailyCosts": {
+   "rent": 4900,
+   "utilities": 2200,
+   "upkeep": 1400
+  },
+  "negativeEvents": 0.6,
+  "warning": 1,
+  "rivalEdge": 0.92
+ },
+ {
+  "id": "normal",
+  "name": "Normal",
+  "visitors": 70,
+  "dailyCosts": {
+   "rent": 5500,
+   "utilities": 2500,
+   "upkeep": 1500
+  },
+  "negativeEvents": 1,
+  "warning": 0,
+  "rivalEdge": 1
+ },
+ {
+  "id": "hard",
+  "name": "Hard",
+  "visitors": 65,
+  "dailyCosts": {
+   "rent": 6100,
+   "utilities": 2700,
+   "upkeep": 1700
+  },
+  "negativeEvents": 1.45,
+  "warning": -1,
+  "rivalEdge": 1.06
+ }
+]

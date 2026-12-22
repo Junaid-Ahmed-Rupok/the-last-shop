@@ -1,0 +1,211 @@
+{
+ "city": "Bellweather",
+ "neighbourhoods": [
+  {
+   "id": "tanners",
+   "name": "Tanner's Row",
+   "text": "Brick terraces, a bus stop and the smell of rain on slate. Your shop is here.",
+   "footfall": 1,
+   "rent": 5500,
+   "setupCost": 0,
+   "mix": {},
+   "look": {
+    "wall": "#b5654a",
+    "sky": "#f2c98c",
+    "roof": "#6d4a40"
+   }
+  },
+  {
+   "id": "quayside",
+   "name": "Quayside",
+   "text": "Fishing boats, office workers and gulls with opinions.",
+   "footfall": 1.15,
+   "rent": 8500,
+   "setupCost": 420000,
+   "mix": {
+    "impatient": 1.8,
+    "impulse": 1.3,
+    "budget": 0.7
+   },
+   "look": {
+    "wall": "#5f8494",
+    "sky": "#bcd9dc",
+    "roof": "#38525f"
+   }
+  },
+  {
+   "id": "highgarth",
+   "name": "Highgarth",
+   "text": "Tall windows, small dogs and long memories for bad service.",
+   "footfall": 0.85,
+   "rent": 11000,
+   "setupCost": 520000,
+   "mix": {
+    "luxury": 3.6,
+    "budget": 0.4,
+    "bargain": 0.5,
+    "difficult": 1.5
+   },
+   "look": {
+    "wall": "#c9b48f",
+    "sky": "#ecd9b8",
+    "roof": "#6b6f7d"
+   }
+  },
+  {
+   "id": "millbank",
+   "name": "Millbank",
+   "text": "Students, bicycles and a kettle on in every window.",
+   "footfall": 1.1,
+   "rent": 6500,
+   "setupCost": 360000,
+   "mix": {
+    "budget": 1.7,
+    "bargain": 1.6,
+    "impulse": 1.3,
+    "luxury": 0.2
+   },
+   "look": {
+    "wall": "#a87e4f",
+    "sky": "#d9d3a5",
+    "roof": "#5b5a3c"
+   }
+  },
+  {
+   "id": "orchard",
+   "name": "Orchard End",
+   "text": "Allotments, prams and neighbours who wave.",
+   "footfall": 0.95,
+   "rent": 6000,
+   "setupCost": 340000,
+   "mix": {
+    "loyal": 2,
+    "regular": 1.4,
+    "impatient": 0.5
+   },
+   "look": {
+    "wall": "#7f9a6b",
+    "sky": "#e3e6b9",
+    "roof": "#4f5f41"
+   }
+  }
+ ],
+ "weekdays": [
+  0.9,
+  0.9,
+  0.95,
+  1,
+  1.15,
+  1.3,
+  0.8
+ ],
+ "weather": [
+  {
+   "id": "sunny",
+   "name": "Sunny",
+   "visitors": 1.04,
+   "demand": {
+    "juice": 1.4,
+    "soda": 1.2
+   },
+   "weights": [
+    4,
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "id": "cloudy",
+   "name": "Cloudy",
+   "visitors": 1.01,
+   "demand": {},
+   "weights": [
+    4,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "visitors": 0.92,
+   "demand": {
+    "tea": 1.4,
+    "coffee": 1.2
+   },
+   "weights": [
+    2,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "id": "heat",
+   "name": "Heatwave",
+   "visitors": 0.98,
+   "demand": {
+    "soda": 1.8,
+    "juice": 1.8,
+    "tea": 0.6
+   },
+   "weights": [
+    0.3,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "snow",
+   "name": "Snow",
+   "visitors": 0.88,
+   "demand": {
+    "tea": 1.6,
+    "coffee": 1.4,
+    "batteries": 1.4
+   },
+   "weights": [
+    0,
+    0,
+    0.2,
+    3
+   ]
+  }
+ ],
+ "festivals": [
+  {
+   "id": "blossom",
+   "name": "Blossom Fair",
+   "day": 14,
+   "length": 1,
+   "visitors": 1.25
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern Weekend",
+   "day": 28,
+   "length": 3,
+   "visitors": 1.35
+  },
+  {
+   "id": "harvest",
+   "name": "Harvest Supper",
+   "day": 44,
+   "length": 2,
+   "visitors": 1.25
+  },
+  {
+   "id": "frost",
+   "name": "Frost Market",
+   "day": 58,
+   "length": 3,
+   "visitors": 1.35
+  }
+ ],
+ "festivalCycle": 60,
+ "seasonLength": 30,
+ "seasonLead": 6
+}

@@ -1,0 +1,717 @@
+{
+ "unlocks": [
+  {
+   "id": "personalcare",
+   "name": "Personal care",
+   "tradeoff": "Repeat visits against shelf space",
+   "hint": "Day 4 or reputation 40",
+   "when": {
+    "any": [
+     [
+      "day",
+      ">=",
+      4
+     ],
+     [
+      "rep",
+      ">=",
+      40
+     ]
+    ]
+   }
+  },
+  {
+   "id": "staff",
+   "name": "First employee",
+   "tradeoff": "Wages against capacity",
+   "hint": "3 profitable days",
+   "when": [
+    [
+     "profitableDays",
+     ">=",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "wider",
+   "name": "Wider range",
+   "tradeoff": "Variety against depth",
+   "hint": "Day 6 and reputation 45",
+   "when": [
+    [
+     "day",
+     ">=",
+     6
+    ],
+    [
+     "rep",
+     ">=",
+     45
+    ]
+   ]
+  },
+  {
+   "id": "electronics",
+   "name": "Electronics",
+   "tradeoff": "High margin against tied-up cash",
+   "hint": "$3,000 total revenue",
+   "when": [
+    [
+     "totalRevenue",
+     ">=",
+     300000
+    ]
+   ]
+  },
+  {
+   "id": "premium",
+   "name": "Premium supplier",
+   "tradeoff": "Quality against minimum orders",
+   "hint": "Reputation 55",
+   "when": [
+    [
+     "rep",
+     ">=",
+     55
+    ]
+   ]
+  },
+  {
+   "id": "seasonal",
+   "name": "Seasonal goods",
+   "tradeoff": "Timing against leftovers",
+   "hint": "Before each festival",
+   "when": [
+    [
+     "festivalSoon",
+     ">=",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "online",
+   "name": "Online orders",
+   "tradeoff": "Extra demand against staff time",
+   "hint": "Reputation 60 and one employee",
+   "when": [
+    [
+     "rep",
+     ">=",
+     60
+    ],
+    [
+     "employees",
+     ">=",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "delivery",
+   "name": "Local delivery",
+   "tradeoff": "Reach against cost per order",
+   "hint": "20 online orders",
+   "when": [
+    [
+     "onlineOrders",
+     ">=",
+     20
+    ]
+   ]
+  },
+  {
+   "id": "luxury",
+   "name": "Luxury",
+   "tradeoff": "Large margins against few buyers",
+   "hint": "Reputation 70 and improved lighting",
+   "when": [
+    [
+     "rep",
+     ">=",
+     70
+    ],
+    [
+     "lighting",
+     ">=",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "premises",
+   "name": "Larger premises",
+   "tradeoff": "Capacity against rent",
+   "hint": "Loan repaid and $3,500 cash",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "cash",
+     ">=",
+     350000
+    ]
+   ]
+  },
+  {
+   "id": "branches",
+   "name": "Second location",
+   "tradeoff": "Growth against attention",
+   "hint": "Endless Mode and reputation 75",
+   "when": [
+    [
+     "endless",
+     ">=",
+     1
+    ],
+    [
+     "rep",
+     ">=",
+     75
+    ]
+   ]
+  }
+ ],
+ "ranks": [
+  {
+   "name": "Keyholder",
+   "when": []
+  },
+  {
+   "name": "Shopkeeper",
+   "when": [
+    [
+     "profitableDays",
+     ">=",
+     3
+    ]
+   ]
+  },
+  {
+   "name": "Good Neighbour",
+   "when": [
+    [
+     "rep",
+     ">=",
+     50
+    ],
+    [
+     "day",
+     ">=",
+     7
+    ]
+   ]
+  },
+  {
+   "name": "Steady Hand",
+   "when": [
+    [
+     "rep",
+     ">=",
+     58
+    ],
+    [
+     "netWorth",
+     ">=",
+     150000
+    ]
+   ]
+  },
+  {
+   "name": "Proprietor",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "rep",
+     ">=",
+     65
+    ],
+    [
+     "day",
+     ">=",
+     15
+    ]
+   ]
+  },
+  {
+   "name": "Name on the Street",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "rep",
+     ">=",
+     74
+    ],
+    [
+     "netWorth",
+     ">=",
+     350000
+    ]
+   ]
+  },
+  {
+   "name": "Pillar of Bellweather",
+   "when": [
+    [
+     "rep",
+     ">=",
+     82
+    ],
+    [
+     "netWorth",
+     ">=",
+     700000
+    ]
+   ]
+  },
+  {
+   "name": "Merchant of the City",
+   "when": [
+    [
+     "rep",
+     ">=",
+     88
+    ],
+    [
+     "netWorth",
+     ">=",
+     2000000
+    ]
+   ]
+  }
+ ],
+ "achievements": [
+  {
+   "id": "open_door",
+   "name": "First Bell",
+   "text": "Serve your first customer",
+   "when": [
+    [
+     "totalSales",
+     ">=",
+     1
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "black_ink",
+   "name": "Black Ink",
+   "text": "Close a day in profit",
+   "when": [
+    [
+     "profitableDays",
+     ">=",
+     1
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "week_one",
+   "name": "One Week Standing",
+   "text": "Reach Day 8",
+   "when": [
+    [
+     "day",
+     ">=",
+     8
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "debt_free",
+   "name": "Nothing Owing",
+   "text": "Repay the whole loan",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "startLoan",
+     ">=",
+     1
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "early_bird",
+   "name": "Ahead of the Bank",
+   "text": "Repay the loan by Day 20",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "startLoan",
+     ">=",
+     1
+    ],
+    [
+     "day",
+     "<=",
+     20
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "hundred_day",
+   "name": "Hundred-Dollar Day",
+   "text": "Make $100 net profit in a day",
+   "when": [
+    [
+     "bestProfit",
+     ">=",
+     10000
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "three_hundred",
+   "name": "A Very Good Day",
+   "text": "Make $300 net profit in a day",
+   "when": [
+    [
+     "bestProfit",
+     ">=",
+     30000
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "full_house",
+   "name": "Full House",
+   "text": "Fill every slot on at least six shelves",
+   "when": [
+    [
+     "filledSlots",
+     ">=",
+     18
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "no_empties",
+   "name": "Nothing Missing",
+   "text": "Close a day of 40 visitors with no stock-outs",
+   "when": [
+    [
+     "cleanDay",
+     ">=",
+     1
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "well_liked",
+   "name": "Well Liked",
+   "text": "Reach reputation 60",
+   "when": [
+    [
+     "rep",
+     ">=",
+     60
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "beloved",
+   "name": "Beloved",
+   "text": "Reach reputation 85",
+   "when": [
+    [
+     "rep",
+     ">=",
+     85
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "pennywise",
+   "name": "Pennywise",
+   "text": "Discount style: 7 profitable days averaging 5% or more below reference",
+   "when": [
+    [
+     "cheapProfitDays",
+     ">=",
+     7
+    ]
+   ],
+   "style": "discount"
+  },
+  {
+   "id": "crowd",
+   "name": "Standing Room",
+   "text": "Discount style: serve 130 visitors in a day",
+   "when": [
+    [
+     "bestVisitors",
+     ">=",
+     130
+    ]
+   ],
+   "style": "discount"
+  },
+  {
+   "id": "promo",
+   "name": "Everything Must Go",
+   "text": "Discount style: run 20 product promotions",
+   "when": [
+    [
+     "promoDays",
+     ">=",
+     20
+    ]
+   ],
+   "style": "discount"
+  },
+  {
+   "id": "fine_things",
+   "name": "Fine Things",
+   "text": "Premium style: sell 25 luxury items",
+   "when": [
+    [
+     "luxurySold",
+     ">=",
+     25
+    ]
+   ],
+   "style": "premium"
+  },
+  {
+   "id": "worth_it",
+   "name": "Worth Every Penny",
+   "text": "Premium style: 7 profitable days averaging 5% or more above reference",
+   "when": [
+    [
+     "dearProfitDays",
+     ">=",
+     7
+    ]
+   ],
+   "style": "premium"
+  },
+  {
+   "id": "lit",
+   "name": "Shop Window",
+   "text": "Premium style: own lighting and five decorations",
+   "when": [
+    [
+     "lighting",
+     ">=",
+     1
+    ],
+    [
+     "decor",
+     ">=",
+     5
+    ]
+   ],
+   "style": "premium"
+  },
+  {
+   "id": "neighbour",
+   "name": "Good Neighbour",
+   "text": "Community style: help four people in the story",
+   "when": [
+    [
+     "kindness",
+     ">=",
+     4
+    ]
+   ],
+   "style": "community"
+  },
+  {
+   "id": "regulars",
+   "name": "The Usual?",
+   "text": "Community style: bring loyalty to 60",
+   "when": [
+    [
+     "loyalty",
+     ">=",
+     60
+    ]
+   ],
+   "style": "community"
+  },
+  {
+   "id": "peace",
+   "name": "Street Peace",
+   "text": "Community style: end on good terms with two rivals",
+   "when": [
+    [
+     "rivalFriends",
+     ">=",
+     2
+    ]
+   ],
+   "style": "community"
+  },
+  {
+   "id": "solo",
+   "name": "One Pair of Hands",
+   "text": "Minimal staff: reach Day 21 without hiring anyone",
+   "when": [
+    [
+     "day",
+     ">=",
+     21
+    ],
+    [
+     "everHired",
+     "<=",
+     0
+    ]
+   ],
+   "style": "minimal staff"
+  },
+  {
+   "id": "lean",
+   "name": "Lean Machine",
+   "text": "Minimal staff: $150 net profit in a day with no employees",
+   "when": [
+    [
+     "bestSoloProfit",
+     ">=",
+     15000
+    ]
+   ],
+   "style": "minimal staff"
+  },
+  {
+   "id": "team",
+   "name": "A Proper Team",
+   "text": "Employ three people at once",
+   "when": [
+    [
+     "employees",
+     ">=",
+     3
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "haggler",
+   "name": "Haggler",
+   "text": "Win ten negotiations",
+   "when": [
+    [
+     "dealsWon",
+     ">=",
+     10
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "zero_waste",
+   "name": "Waste Not",
+   "text": "Go seven days in a row without a write-off while selling fresh food",
+   "when": [
+    [
+     "noWasteStreak",
+     ">=",
+     7
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "parcel",
+   "name": "Out for Delivery",
+   "text": "Complete 50 online orders",
+   "when": [
+    [
+     "onlineOrders",
+     ">=",
+     50
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "first_place",
+   "name": "Bellweather’s Finest",
+   "text": "Hold first place in the Independent Index after Day 10",
+   "when": [
+    [
+     "rank",
+     "<=",
+     1
+    ],
+    [
+     "day",
+     ">=",
+     11
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "two_doors",
+   "name": "Two Doors",
+   "text": "Open a second shop",
+   "when": [
+    [
+     "branches",
+     ">=",
+     2
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "hundred_days",
+   "name": "Hundred Days",
+   "text": "Reach Day 100",
+   "when": [
+    [
+     "day",
+     ">=",
+     100
+    ]
+   ],
+   "style": "general"
+  },
+  {
+   "id": "golden",
+   "name": "Golden Touch",
+   "text": "Win gold in any challenge",
+   "when": [
+    [
+     "gold",
+     ">=",
+     1
+    ]
+   ],
+   "style": "general"
+  }
+ ]
+}

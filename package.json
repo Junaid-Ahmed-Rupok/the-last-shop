@@ -1,0 +1,16 @@
+{
+  "name": "the-last-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based shop management game",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/unit/*.test.js",
+    "test:balance": "node --test tests/balance/*.test.js",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.js",
+    "test:all": "npm test && npm run test:balance && npm run test:browser"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

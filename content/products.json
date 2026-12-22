@@ -1,0 +1,839 @@
+[
+ {
+  "id": "bread",
+  "name": "Bread",
+  "category": "Food",
+  "wholesaleCost": 160,
+  "referencePrice": 280,
+  "demandWeight": 9,
+  "size": 1,
+  "shelfLifeDays": 3,
+  "demographics": {
+   "regular": 1.2,
+   "loyal": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "greenhollow"
+  ],
+  "season": null,
+  "icon": "<path d=\"M3 14q0-7 8-7h10q8 0 8 7 0 3-2 4v8H5v-8q-2-1-2-4z\" fill=\"#c98544\"/><path d=\"M6 14q0-4 6-4h8q6 0 6 4 0 2-2 3v6H8v-6q-2-1-2-3z\" fill=\"#eec583\"/><path d=\"M12 13v5M16 12v6M20 13v5\" fill=\"none\" stroke=\"#c98544\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "milk",
+  "name": "Milk",
+  "category": "Food",
+  "wholesaleCost": 130,
+  "referencePrice": 220,
+  "demandWeight": 9,
+  "size": 1,
+  "shelfLifeDays": 5,
+  "demographics": {
+   "regular": 1.2
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "greenhollow"
+  ],
+  "season": null,
+  "icon": "<path d=\"M9 11l4-7h6l4 7v17H9z\" fill=\"#f6f3ea\"/><path d=\"M9 11l4-7h6l4 7z\" fill=\"#4f86b8\"/><rect x=\"9\" y=\"17\" width=\"14\" height=\"6\" rx=\"0\" fill=\"#4f86b8\" /><rect x=\"13\" y=\"2\" width=\"6\" height=\"3\" rx=\"1\" fill=\"#33618d\" />"
+ },
+ {
+  "id": "eggs",
+  "name": "Eggs",
+  "category": "Food",
+  "wholesaleCost": 220,
+  "referencePrice": 370,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": 9,
+  "demographics": {
+   "regular": 1.1,
+   "budget": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "greenhollow"
+  ],
+  "season": null,
+  "icon": "<ellipse cx=\"9\" cy=\"15\" rx=\"4\" ry=\"5\" fill=\"#f3dcc0\"/><ellipse cx=\"16\" cy=\"14\" rx=\"4\" ry=\"5\" fill=\"#e6c199\"/><ellipse cx=\"23\" cy=\"15\" rx=\"4\" ry=\"5\" fill=\"#f3dcc0\"/><path d=\"M2 17h28l-3 9H5z\" fill=\"#8c9a72\"/><path d=\"M9 18v7M16 18v7M23 18v7\" fill=\"none\" stroke=\"#6f7d58\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "coffee",
+  "name": "Coffee",
+  "category": "Food",
+  "wholesaleCost": 520,
+  "referencePrice": 890,
+  "demandWeight": 6,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "loyal": 1.2,
+   "budget": 0.8
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"7\" y=\"8\" width=\"18\" height=\"21\" rx=\"2\" fill=\"#5b3524\" /><rect x=\"7\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\" fill=\"#2f1c14\" /><rect x=\"9\" y=\"14\" width=\"14\" height=\"9\" rx=\"1\" fill=\"#e9d3a8\" /><ellipse cx=\"16\" cy=\"18.5\" rx=\"3.5\" ry=\"2.7\" fill=\"#5b3524\"/><path d=\"M14 20q2-1 4-3\" fill=\"none\" stroke=\"#e9d3a8\" stroke-width=\"1\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "soda",
+  "name": "Soda",
+  "category": "Food",
+  "wholesaleCost": 90,
+  "referencePrice": 180,
+  "demandWeight": 8,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.3,
+   "impatient": 1.2
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"10\" y=\"4\" width=\"12\" height=\"25\" rx=\"3\" fill=\"#cf4a3a\" /><rect x=\"11\" y=\"3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#c9cdd1\" /><rect x=\"11\" y=\"28\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#c9cdd1\" /><path d=\"M10 19q3-4 6 0t6 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "crisps",
+  "name": "Crisps",
+  "category": "Food",
+  "wholesaleCost": 100,
+  "referencePrice": 200,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.3
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<path d=\"M7 4l2 2 2-2 2 2 3-2 3 2 2-2 2 2 2-2-1 13 1 12-2-2-2 2-3-2-2 2-3-2-2 2-2-2-2 2 1-12z\" fill=\"#e2a32c\"/><ellipse cx=\"16\" cy=\"16\" rx=\"6\" ry=\"5\" fill=\"#fff3cf\"/><path d=\"M12 17q4-6 8-1-3 4-8 1z\" fill=\"#d98a1f\"/>"
+ },
+ {
+  "id": "chocolate",
+  "name": "Chocolate",
+  "category": "Food",
+  "wholesaleCost": 120,
+  "referencePrice": 240,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.4
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"6\" y=\"5\" width=\"20\" height=\"23\" rx=\"2\" fill=\"#5a3020\" /><path d=\"M6 12h20M13 5v11M20 5v11\" fill=\"none\" stroke=\"#7b4a33\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M5 16l5 2 5-2 6 2 6-2v13H5z\" fill=\"#8a3f74\"/><rect x=\"9\" y=\"21\" width=\"14\" height=\"4\" rx=\"1\" fill=\"#e8c6dd\" />"
+ },
+ {
+  "id": "tea",
+  "name": "Tea",
+  "category": "Food",
+  "wholesaleCost": 260,
+  "referencePrice": 460,
+  "demandWeight": 5,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "loyal": 1.3
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "greenhollow",
+   "pinchbeck"
+  ],
+  "season": null,
+  "icon": "<rect x=\"5\" y=\"10\" width=\"18\" height=\"17\" rx=\"2\" fill=\"#4e7d5b\" /><rect x=\"5\" y=\"7\" width=\"18\" height=\"5\" rx=\"1\" fill=\"#365a41\" /><path d=\"M11 21q0-6 7-6 0 7-7 6z\" fill=\"#d9e6b9\"/><path d=\"M23 14l4 3v5\" fill=\"none\" stroke=\"#8b6b4a\" stroke-width=\"1\" stroke-linecap=\"round\"/><rect x=\"25\" y=\"21\" width=\"4\" height=\"5\" rx=\"1\" fill=\"#f4e3b5\" />"
+ },
+ {
+  "id": "soap",
+  "name": "Soap",
+  "category": "Household",
+  "wholesaleCost": 190,
+  "referencePrice": 360,
+  "demandWeight": 5,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "lather",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"4\" y=\"13\" width=\"24\" height=\"13\" rx=\"6\" fill=\"#7fb7ac\" /><rect x=\"8\" y=\"16\" width=\"16\" height=\"7\" rx=\"3\" fill=\"#a9d6cc\" /><circle cx=\"23\" cy=\"8\" r=\"3\" fill=\"#cfeae6\"/><circle cx=\"17\" cy=\"6\" r=\"2\" fill=\"#cfeae6\"/><circle cx=\"27\" cy=\"4\" r=\"1.5\" fill=\"#cfeae6\"/>"
+ },
+ {
+  "id": "bulbs",
+  "name": "Light bulbs",
+  "category": "Household",
+  "wholesaleCost": 310,
+  "referencePrice": 600,
+  "demandWeight": 3,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "volt"
+  ],
+  "season": null,
+  "icon": "<circle cx=\"16\" cy=\"12\" r=\"9\" fill=\"#ffe28a\"/><rect x=\"12\" y=\"20\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#a8abad\" /><path d=\"M12 23h8\" fill=\"none\" stroke=\"#777a7c\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"26\" width=\"4\" height=\"3\" rx=\"1\" fill=\"#6d6f70\" /><path d=\"M13 13l2 3 2-3 2 3\" fill=\"none\" stroke=\"#c98a1e\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "tissue",
+  "name": "Tissue",
+  "category": "Household",
+  "wholesaleCost": 340,
+  "referencePrice": 580,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "regular": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"4\" y=\"15\" width=\"24\" height=\"13\" rx=\"2\" fill=\"#6e9cc4\" /><path d=\"M10 15q-1-9 5-8 4-5 6 0 5 1 1 8z\" fill=\"#fff\"/><ellipse cx=\"16\" cy=\"16\" rx=\"8\" ry=\"1.8\" fill=\"#456f95\"/><path d=\"M8 22h16\" fill=\"none\" stroke=\"#cfe0ee\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "binbags",
+  "name": "Bin bags",
+  "category": "Household",
+  "wholesaleCost": 230,
+  "referencePrice": 420,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "budget": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<rect x=\"9\" y=\"6\" width=\"14\" height=\"21\" rx=\"6\" fill=\"#3b4147\" /><ellipse cx=\"16\" cy=\"7\" rx=\"7\" ry=\"3\" fill=\"#565f67\"/><ellipse cx=\"16\" cy=\"7\" rx=\"2.5\" ry=\"1.2\" fill=\"#22262a\"/><rect x=\"9\" y=\"14\" width=\"14\" height=\"6\" rx=\"0\" fill=\"#f1c84b\" />"
+ },
+ {
+  "id": "batteries",
+  "name": "Batteries",
+  "category": "Household",
+  "wholesaleCost": 400,
+  "referencePrice": 750,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "difficult": 1.2
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "volt"
+  ],
+  "season": null,
+  "icon": "<rect x=\"5\" y=\"8\" width=\"9\" height=\"20\" rx=\"2\" fill=\"#33373b\" /><rect x=\"5\" y=\"8\" width=\"9\" height=\"7\" rx=\"2\" fill=\"#d58a2d\" /><rect x=\"8\" y=\"5\" width=\"3\" height=\"3\" rx=\"1\" fill=\"#b9bdc0\" /><rect x=\"18\" y=\"8\" width=\"9\" height=\"20\" rx=\"2\" fill=\"#33373b\" /><rect x=\"18\" y=\"8\" width=\"9\" height=\"7\" rx=\"2\" fill=\"#d58a2d\" /><rect x=\"21\" y=\"5\" width=\"3\" height=\"3\" rx=\"1\" fill=\"#b9bdc0\" /><path d=\"M7.500 21h4M9.500 19v4M20.500 21h4M22.500 19v4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "cleaner",
+  "name": "Cleaner",
+  "category": "Household",
+  "wholesaleCost": 280,
+  "referencePrice": 500,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "lather",
+   "harbour"
+  ],
+  "season": null,
+  "icon": "<path d=\"M11 13h10l2 5v11H9V18z\" fill=\"#4aa0a8\"/><path d=\"M11 5h11l2 4h-5v4h-6V9h-2z\" fill=\"#e25d43\"/><path d=\"M11 9q-3 1-3 4\" fill=\"none\" stroke=\"#a93d2a\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"20\" width=\"10\" height=\"5\" rx=\"1\" fill=\"#e9f6f6\" />"
+ },
+ {
+  "id": "pens",
+  "name": "Pens",
+  "category": "Stationery",
+  "wholesaleCost": 170,
+  "referencePrice": 350,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "volt"
+  ],
+  "season": null,
+  "icon": "<path d=\"M7 27L20 6l4 2.500L11 29.500l-5 1.500z\" fill=\"#2f5d9b\"/><path d=\"M20 6l2-3 4 2.500-2 3z\" fill=\"#1d3b66\"/><path d=\"M7 27l4 2.500-5 1.500z\" fill=\"#f0d6b0\"/><path d=\"M4 24L9 4l4 1-5 20-3 3z\" fill=\"#c4473c\"/>"
+ },
+ {
+  "id": "notebook",
+  "name": "Notebook",
+  "category": "Stationery",
+  "wholesaleCost": 240,
+  "referencePrice": 480,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "volt"
+  ],
+  "season": null,
+  "icon": "<rect x=\"7\" y=\"4\" width=\"19\" height=\"25\" rx=\"2\" fill=\"#3e6b5c\" /><rect x=\"11\" y=\"9\" width=\"11\" height=\"6\" rx=\"1\" fill=\"#f5e8c8\" /><path d=\"M7 8h-2M7 13h-2M7 18h-2M7 23h-2\" fill=\"none\" stroke=\"#a8abad\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M23 4v25\" fill=\"none\" stroke=\"#28463c\" stroke-width=\"1\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "cards",
+  "name": "Greeting cards",
+  "category": "Stationery",
+  "wholesaleCost": 130,
+  "referencePrice": 320,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.3,
+   "loyal": 1.1
+  },
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "hartwell"
+  ],
+  "season": null,
+  "icon": "<rect x=\"4\" y=\"8\" width=\"17\" height=\"20\" rx=\"1\" fill=\"#f6ead2\" transform=\"rotate(-8 12 18)\"/><rect x=\"11\" y=\"6\" width=\"16\" height=\"21\" rx=\"1\" fill=\"#fffaf0\" transform=\"rotate(7 19 16)\"/><path d=\"M19 21q-6-4-4-7 2-2 4 1 2-3 4-1 2 3-4 7z\" fill=\"#cf4a5c\"/>"
+ },
+ {
+  "id": "tape",
+  "name": "Tape",
+  "category": "Stationery",
+  "wholesaleCost": 140,
+  "referencePrice": 290,
+  "demandWeight": 3,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "marlow",
+   "swift",
+   "pinchbeck",
+   "volt"
+  ],
+  "season": null,
+  "icon": "<circle cx=\"14\" cy=\"17\" r=\"11\" fill=\"#d9b25a\"/><circle cx=\"14\" cy=\"17\" r=\"8\" fill=\"#f2dfa8\"/><circle cx=\"14\" cy=\"17\" r=\"5\" fill=\"#8d6f33\"/><path d=\"M14 26h14l-1.500 1 1.500 1H14z\" fill=\"#d9b25a\"/>"
+ },
+ {
+  "id": "honey",
+  "name": "Local honey",
+  "category": "Food",
+  "wholesaleCost": 340,
+  "referencePrice": 640,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.5,
+   "loyal": 1.2
+  },
+  "supplierIds": [
+   "greenhollow",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "wider",
+  "icon": "<path d=\"M8 11h16l2 4v11q0 3-3 3H9q-3 0-3-3V15z\" fill=\"#e0982a\"/><rect x=\"8\" y=\"5\" width=\"16\" height=\"6\" rx=\"1\" fill=\"#7c5a34\" /><rect x=\"9\" y=\"17\" width=\"14\" height=\"7\" rx=\"1\" fill=\"#fff0c4\" /><path d=\"M13 19l3-1.500 3 1.500v3l-3 1.500-3-1.500z\" fill=\"#e0982a\"/>"
+ },
+ {
+  "id": "juice",
+  "name": "Fresh juice",
+  "category": "Food",
+  "wholesaleCost": 190,
+  "referencePrice": 360,
+  "demandWeight": 6,
+  "size": 1,
+  "shelfLifeDays": 4,
+  "demographics": {
+   "impatient": 1.4,
+   "impulse": 1.2
+  },
+  "supplierIds": [
+   "greenhollow",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "wider",
+  "icon": "<path d=\"M10 10h12l2 5v14H8V15z\" fill=\"#f08c2e\"/><rect x=\"12\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#5c8f4a\" /><circle cx=\"16\" cy=\"20\" r=\"5\" fill=\"#ffd08a\"/><path d=\"M16 15v10M11 20h10\" fill=\"none\" stroke=\"#f08c2e\" stroke-width=\"1\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "sketchbook",
+  "name": "Sketchbook",
+  "category": "Stationery",
+  "wholesaleCost": 380,
+  "referencePrice": 760,
+  "demandWeight": 3,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.2
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "wider",
+  "icon": "<rect x=\"5\" y=\"7\" width=\"22\" height=\"20\" rx=\"1\" fill=\"#e9dcc0\" /><path d=\"M8 7V4M12 7V4M16 7V4M20 7V4M24 7V4\" fill=\"none\" stroke=\"#666a6d\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8 23l5-8 4 5 3-3 5 6z\" fill=\"#7d9a6d\"/><circle cx=\"22\" cy=\"12\" r=\"2\" fill=\"#e0982a\"/>"
+ },
+ {
+  "id": "shampoo",
+  "name": "Shampoo",
+  "category": "Personal care",
+  "wholesaleCost": 260,
+  "referencePrice": 490,
+  "demandWeight": 5,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "regular": 1.2
+  },
+  "supplierIds": [
+   "lather",
+   "swift",
+   "harbour"
+  ],
+  "season": null,
+  "unlock": "personalcare",
+  "icon": "<rect x=\"9\" y=\"11\" width=\"14\" height=\"18\" rx=\"4\" fill=\"#a878b8\" /><rect x=\"13\" y=\"6\" width=\"6\" height=\"5\" rx=\"1\" fill=\"#6c4a7a\" /><path d=\"M16 6V3h6\" fill=\"none\" stroke=\"#6c4a7a\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"16\" width=\"10\" height=\"7\" rx=\"1\" fill=\"#f2e6f5\" /><circle cx=\"16\" cy=\"19.5\" r=\"2\" fill=\"#a878b8\"/>"
+ },
+ {
+  "id": "toothpaste",
+  "name": "Toothpaste",
+  "category": "Personal care",
+  "wholesaleCost": 170,
+  "referencePrice": 320,
+  "demandWeight": 5,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "regular": 1.3
+  },
+  "supplierIds": [
+   "lather",
+   "swift",
+   "harbour"
+  ],
+  "season": null,
+  "unlock": "personalcare",
+  "icon": "<path d=\"M4 12l20-3v14L4 20z\" fill=\"#eef4f7\"/><path d=\"M4 14.500l20-1v4L4 17.500z\" fill=\"#3f9ab5\"/><rect x=\"24\" y=\"11\" width=\"5\" height=\"10\" rx=\"1\" fill=\"#d04b43\" /><rect x=\"2\" y=\"11\" width=\"3\" height=\"10\" rx=\"1\" fill=\"#c9d5da\" />"
+ },
+ {
+  "id": "handcream",
+  "name": "Hand cream",
+  "category": "Personal care",
+  "wholesaleCost": 290,
+  "referencePrice": 560,
+  "demandWeight": 4,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.3,
+   "loyal": 1.2
+  },
+  "supplierIds": [
+   "lather",
+   "swift",
+   "hartwell"
+  ],
+  "season": null,
+  "unlock": "personalcare",
+  "icon": "<path d=\"M10 5h12l2 18H8z\" fill=\"#f0c6bd\"/><rect x=\"10\" y=\"23\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#c97f74\" /><circle cx=\"16\" cy=\"13\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"16\" cy=\"13\" r=\"1.5\" fill=\"#c97f74\"/>"
+ },
+ {
+  "id": "razors",
+  "name": "Razors",
+  "category": "Personal care",
+  "wholesaleCost": 350,
+  "referencePrice": 660,
+  "demandWeight": 3,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "regular": 1.1
+  },
+  "supplierIds": [
+   "lather",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "personalcare",
+  "icon": "<rect x=\"6\" y=\"5\" width=\"20\" height=\"7\" rx=\"2\" fill=\"#4f86b8\" /><path d=\"M8 8.500h16\" fill=\"none\" stroke=\"#e6edf2\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M14 12h4l1 17h-6z\" fill=\"#33618d\"/><path d=\"M15 17h2M15 20h2M15 23h2\" fill=\"none\" stroke=\"#a9c4db\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "plasters",
+  "name": "Plasters",
+  "category": "Personal care",
+  "wholesaleCost": 150,
+  "referencePrice": 310,
+  "demandWeight": 3,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impatient": 1.2
+  },
+  "supplierIds": [
+   "lather",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "personalcare",
+  "icon": "<rect x=\"2\" y=\"12\" width=\"28\" height=\"9\" rx=\"4.5\" fill=\"#e9b88f\" transform=\"rotate(-28 16 16)\"/><rect x=\"11\" y=\"11.5\" width=\"10\" height=\"10\" rx=\"1\" fill=\"#f7dcc3\" transform=\"rotate(-28 16 16)\"/><circle cx=\"15\" cy=\"16\" r=\"1\" fill=\"#c98f63\"/><circle cx=\"17\" cy=\"17\" r=\"1\" fill=\"#c98f63\"/><circle cx=\"16\" cy=\"14.5\" r=\"1\" fill=\"#c98f63\"/>"
+ },
+ {
+  "id": "charger",
+  "name": "Phone charger",
+  "category": "Electronics",
+  "wholesaleCost": 760,
+  "referencePrice": 1490,
+  "demandWeight": 4,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impatient": 1.7,
+   "impulse": 1.2,
+   "budget": 0.5
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "electronics",
+  "icon": "<rect x=\"6\" y=\"4\" width=\"13\" height=\"14\" rx=\"3\" fill=\"#f2f2ee\" /><path d=\"M10 4V1M15 4V1\" fill=\"none\" stroke=\"#8a8d90\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M12 18v5q0 5 6 5t6-5v-4\" fill=\"none\" stroke=\"#3b4147\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"21\" y=\"12\" width=\"6\" height=\"7\" rx=\"1\" fill=\"#3b4147\" /><path d=\"M13 7l-3 5h2.500l-1 4 4-5.500h-3z\" fill=\"#e2a32c\"/>"
+ },
+ {
+  "id": "earphones",
+  "name": "Earphones",
+  "category": "Electronics",
+  "wholesaleCost": 920,
+  "referencePrice": 1790,
+  "demandWeight": 3,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.5,
+   "budget": 0.4
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "electronics",
+  "icon": "<path d=\"M8 22V15a8 8 0 0116 0v7\" fill=\"none\" stroke=\"#33373b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"4\" y=\"18\" width=\"7\" height=\"10\" rx=\"3\" fill=\"#cf4a3a\" /><rect x=\"21\" y=\"18\" width=\"7\" height=\"10\" rx=\"3\" fill=\"#cf4a3a\" />"
+ },
+ {
+  "id": "desklamp",
+  "name": "Desk lamp",
+  "category": "Electronics",
+  "wholesaleCost": 1150,
+  "referencePrice": 2190,
+  "demandWeight": 2,
+  "size": 3,
+  "shelfLifeDays": null,
+  "demographics": {
+   "loyal": 1.3,
+   "budget": 0.3
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "electronics",
+  "icon": "<rect x=\"6\" y=\"26\" width=\"14\" height=\"3\" rx=\"1\" fill=\"#33373b\" /><path d=\"M13 26L9 16l9-8\" fill=\"none\" stroke=\"#6c7378\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M15 4l9 5-2 8q-7-2-10-8z\" fill=\"#3e8a6d\"/><path d=\"M22 16l5 9H15z\" fill=\"#fff0b5\"/>"
+ },
+ {
+  "id": "usb",
+  "name": "Memory stick",
+  "category": "Electronics",
+  "wholesaleCost": 570,
+  "referencePrice": 1150,
+  "demandWeight": 3,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impatient": 1.3
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "electronics",
+  "icon": "<rect x=\"8\" y=\"12\" width=\"16\" height=\"18\" rx=\"2\" fill=\"#3a5a8c\" /><rect x=\"11\" y=\"3\" width=\"10\" height=\"9\" rx=\"0\" fill=\"#c9cdd1\" /><rect x=\"13\" y=\"6\" width=\"2\" height=\"3\" rx=\"0\" fill=\"#6d6f70\" /><rect x=\"17\" y=\"6\" width=\"2\" height=\"3\" rx=\"0\" fill=\"#6d6f70\" /><circle cx=\"16\" cy=\"24\" r=\"2.5\" fill=\"#9fc4f5\"/>"
+ },
+ {
+  "id": "speaker",
+  "name": "Little speaker",
+  "category": "Electronics",
+  "wholesaleCost": 1850,
+  "referencePrice": 3490,
+  "demandWeight": 2,
+  "size": 4,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.8,
+   "budget": 0.1,
+   "bargain": 0.4
+  },
+  "supplierIds": [
+   "volt",
+   "swift"
+  ],
+  "season": null,
+  "unlock": "electronics",
+  "icon": "<rect x=\"7\" y=\"3\" width=\"18\" height=\"26\" rx=\"3\" fill=\"#4a4550\" /><circle cx=\"16\" cy=\"19\" r=\"6.5\" fill=\"#2b2830\"/><circle cx=\"16\" cy=\"19\" r=\"3\" fill=\"#8b8494\"/><circle cx=\"16\" cy=\"8.5\" r=\"3\" fill=\"#2b2830\"/><circle cx=\"16\" cy=\"8.5\" r=\"1.2\" fill=\"#8b8494\"/>"
+ },
+ {
+  "id": "lantern",
+  "name": "Paper lantern",
+  "category": "Seasonal",
+  "wholesaleCost": 310,
+  "referencePrice": 720,
+  "demandWeight": 8,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.4
+  },
+  "supplierIds": [
+   "hartwell",
+   "swift",
+   "marlow"
+  ],
+  "season": "lantern",
+  "unlock": "seasonal",
+  "icon": "<ellipse cx=\"16\" cy=\"16\" rx=\"10\" ry=\"9\" fill=\"#e4573d\"/><path d=\"M16 7v18M10 9q-3 7 0 14M22 9q3 7 0 14\" fill=\"none\" stroke=\"#b43c27\" stroke-width=\"1\" stroke-linecap=\"round\"/><rect x=\"12\" y=\"5\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#e2a32c\" /><rect x=\"12\" y=\"24\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#e2a32c\" /><path d=\"M16 27v4M16 5V1\" fill=\"none\" stroke=\"#e2a32c\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "candles",
+  "name": "Festival candles",
+  "category": "Seasonal",
+  "wholesaleCost": 240,
+  "referencePrice": 520,
+  "demandWeight": 6,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 1.4
+  },
+  "supplierIds": [
+   "hartwell",
+   "swift",
+   "marlow"
+  ],
+  "season": "frost",
+  "unlock": "seasonal",
+  "icon": "<rect x=\"6\" y=\"14\" width=\"8\" height=\"15\" rx=\"1\" fill=\"#f3e6cd\" /><rect x=\"18\" y=\"10\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#d97863\" /><path d=\"M10 5q4 5 0 8-4-3 0-8z\" fill=\"#f0a02c\"/><path d=\"M22 1q4 5 0 8-4-3 0-8z\" fill=\"#f0a02c\"/>"
+ },
+ {
+  "id": "giftwrap",
+  "name": "Gift wrap",
+  "category": "Seasonal",
+  "wholesaleCost": 160,
+  "referencePrice": 380,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {},
+  "supplierIds": [
+   "hartwell",
+   "swift",
+   "marlow"
+  ],
+  "season": "harvest",
+  "unlock": "seasonal",
+  "icon": "<rect x=\"4\" y=\"10\" width=\"24\" height=\"18\" rx=\"1\" fill=\"#5b8f8a\" /><rect x=\"14\" y=\"10\" width=\"4\" height=\"18\" rx=\"0\" fill=\"#f1c84b\" /><rect x=\"4\" y=\"17\" width=\"24\" height=\"3\" rx=\"0\" fill=\"#f1c84b\" /><path d=\"M16 10q-8-1-7-6 5-2 7 6 2-8 7-6 1 5-7 6z\" fill=\"#d9a62a\"/>"
+ },
+ {
+  "id": "garland",
+  "name": "Paper garland",
+  "category": "Seasonal",
+  "wholesaleCost": 210,
+  "referencePrice": 490,
+  "demandWeight": 7,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "impulse": 1.3
+  },
+  "supplierIds": [
+   "hartwell",
+   "swift",
+   "marlow"
+  ],
+  "season": "blossom",
+  "unlock": "seasonal",
+  "icon": "<path d=\"M1 7q15 14 30 0\" fill=\"none\" stroke=\"#7b5a3a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M3 9l6 3-4 7z\" fill=\"#cf4a3a\"/><path d=\"M10 13l6 1-3 8z\" fill=\"#e2a32c\"/><path d=\"M17 14l6-1-3 8z\" fill=\"#4e7d5b\"/><path d=\"M24 12l5-3-1 9z\" fill=\"#4f86b8\"/>"
+ },
+ {
+  "id": "mug",
+  "name": "Festival mug",
+  "category": "Seasonal",
+  "wholesaleCost": 360,
+  "referencePrice": 790,
+  "demandWeight": 5,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "loyal": 1.4
+  },
+  "supplierIds": [
+   "hartwell",
+   "swift",
+   "marlow"
+  ],
+  "season": "any",
+  "unlock": "seasonal",
+  "icon": "<rect x=\"6\" y=\"9\" width=\"16\" height=\"19\" rx=\"3\" fill=\"#3f6f8f\" /><path d=\"M22 13q7 0 6 6t-6 5\" fill=\"none\" stroke=\"#3f6f8f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M14 13v10M9.500 15.500l9 5M18.500 15.500l-9 5\" fill=\"none\" stroke=\"#e8f3f8\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M11 6q-2-2 0-4M17 6q-2-2 0-4\" fill=\"none\" stroke=\"#b9bdc0\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "perfume",
+  "name": "Perfume",
+  "category": "Luxury",
+  "wholesaleCost": 2400,
+  "referencePrice": 5200,
+  "demandWeight": 2,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 7,
+   "budget": 0.05,
+   "bargain": 0.2,
+   "regular": 0.4,
+   "impatient": 0.3
+  },
+  "supplierIds": [
+   "hartwell"
+  ],
+  "season": null,
+  "unlock": "luxury",
+  "icon": "<path d=\"M8 14q0-3 4-3h8q4 0 4 3v12q0 3-3 3H11q-3 0-3-3z\" fill=\"#e3b7c4\"/><rect x=\"13\" y=\"7\" width=\"6\" height=\"4\" rx=\"1\" fill=\"#c9a24a\" /><rect x=\"12\" y=\"2\" width=\"8\" height=\"5\" rx=\"1\" fill=\"#a67f2d\" /><rect x=\"11\" y=\"18\" width=\"10\" height=\"6\" rx=\"1\" fill=\"#fff5f7\" />"
+ },
+ {
+  "id": "scarf",
+  "name": "Silk scarf",
+  "category": "Luxury",
+  "wholesaleCost": 1900,
+  "referencePrice": 4200,
+  "demandWeight": 2,
+  "size": 2,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 7,
+   "budget": 0.05,
+   "bargain": 0.3,
+   "regular": 0.4,
+   "impatient": 0.3
+  },
+  "supplierIds": [
+   "hartwell"
+  ],
+  "season": null,
+  "unlock": "luxury",
+  "icon": "<path d=\"M8 5q8 5 16 0l2 6q-10 6-20 0z\" fill=\"#8a3f74\"/><path d=\"M17 13l8-2 2 17-7 1z\" fill=\"#a9558f\"/><path d=\"M13 14l-6-2-1 14 6 1z\" fill=\"#74305f\"/><path d=\"M20 25l6-.8M7 22l5 .6\" fill=\"none\" stroke=\"#e8c6dd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "truffles",
+  "name": "Truffle box",
+  "category": "Luxury",
+  "wholesaleCost": 1080,
+  "referencePrice": 2350,
+  "demandWeight": 3,
+  "size": 2,
+  "shelfLifeDays": 20,
+  "demographics": {
+   "luxury": 6,
+   "budget": 0.1,
+   "loyal": 1.2,
+   "regular": 0.6
+  },
+  "supplierIds": [
+   "hartwell"
+  ],
+  "season": null,
+  "unlock": "luxury",
+  "icon": "<rect x=\"3\" y=\"14\" width=\"26\" height=\"13\" rx=\"2\" fill=\"#4a2a1f\" /><path d=\"M3 14l3-6h20l3 6z\" fill=\"#6b3f2f\"/><circle cx=\"9\" cy=\"17\" r=\"3\" fill=\"#8c5a3d\"/><circle cx=\"16\" cy=\"17\" r=\"3\" fill=\"#c79a6b\"/><circle cx=\"23\" cy=\"17\" r=\"3\" fill=\"#8c5a3d\"/><path d=\"M3 22h26\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+ },
+ {
+  "id": "fountainpen",
+  "name": "Fountain pen",
+  "category": "Luxury",
+  "wholesaleCost": 2800,
+  "referencePrice": 6000,
+  "demandWeight": 1.5,
+  "size": 1,
+  "shelfLifeDays": null,
+  "demographics": {
+   "luxury": 8,
+   "budget": 0.05,
+   "bargain": 0.2,
+   "regular": 0.3,
+   "impatient": 0.3
+  },
+  "supplierIds": [
+   "hartwell"
+  ],
+  "season": null,
+  "unlock": "luxury",
+  "icon": "<path d=\"M5 27l3-9 13-13q3-1 5 1t1 5L14 24z\" fill=\"#26324d\"/><path d=\"M5 27l3-9 6 6z\" fill=\"#d8b24a\"/><path d=\"M5 27l4.500-4.500\" fill=\"none\" stroke=\"#26324d\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M18 8l6 6\" fill=\"none\" stroke=\"#d8b24a\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+ }
+]

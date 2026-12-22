@@ -1,0 +1,2442 @@
+{
+ "cast": [
+  {
+   "id": "odile",
+   "name": "Odile Fenn",
+   "role": "Your late great-aunt, through her letters",
+   "wants": "To be understood, a little late",
+   "look": {
+    "body": "#a4633f",
+    "hat": "bun"
+   }
+  },
+  {
+   "id": "dray",
+   "name": "Casimir Dray",
+   "role": "Landlord",
+   "wants": "To stop being ashamed of the roof",
+   "look": {
+    "body": "#39424e",
+    "hat": "flat"
+   }
+  },
+  {
+   "id": "dale",
+   "name": "Dale Crickmore",
+   "role": "Owner of Penny Hutch",
+   "wants": "To win, and to be liked for it",
+   "look": {
+    "body": "#d9892b",
+    "hat": "none"
+   }
+  },
+  {
+   "id": "isolde",
+   "name": "Isolde Verrell",
+   "role": "Owner of Maison Verrell",
+   "wants": "An equal to argue with",
+   "look": {
+    "body": "#7b4d78",
+    "hat": "wide"
+   }
+  },
+  {
+   "id": "samuel",
+   "name": "Samuel Okonjo",
+   "role": "Owner of Okonjo’s Corner",
+   "wants": "To hand on something whole",
+   "look": {
+    "body": "#3f7a68",
+    "hat": "cap"
+   }
+  },
+  {
+   "id": "bettina",
+   "name": "Bettina Marlow",
+   "role": "Marlow Cash & Carry",
+   "wants": "Accounts she can rely on",
+   "look": {
+    "body": "#8a3f3f",
+    "hat": "beanie"
+   }
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias Reed",
+   "role": "Greenhollow Co-op",
+   "wants": "A van that works",
+   "look": {
+    "body": "#7d8b6a",
+    "hat": "flat"
+   }
+  },
+  {
+   "id": "ines",
+   "name": "Ines Palmquist",
+   "role": "Retired teacher, regular",
+   "wants": "To be owed nothing and owe nothing",
+   "look": {
+    "body": "#5b6f91",
+    "hat": "bun"
+   }
+  },
+  {
+   "id": "walt",
+   "name": "Walt Hensley",
+   "role": "Widower, regular",
+   "wants": "Someone to say good morning to",
+   "look": {
+    "body": "#6b6358",
+    "hat": "cap"
+   }
+  },
+  {
+   "id": "juniper",
+   "name": "Juniper Cole",
+   "role": "Teenage painter, regular",
+   "wants": "A wall",
+   "look": {
+    "body": "#b0567c",
+    "hat": "curl"
+   }
+  },
+  {
+   "id": "dev",
+   "name": "Dev Arora",
+   "role": "Courier, regular",
+   "wants": "A door that is open",
+   "look": {
+    "body": "#c0632f",
+    "hat": "beanie"
+   }
+  },
+  {
+   "id": "agent",
+   "name": "Ms Lyle",
+   "role": "Bellweather Quarter",
+   "wants": "A signature by the end of the month",
+   "look": {
+    "body": "#2f3a4a",
+    "hat": "none"
+   }
+  },
+  {
+   "id": "bank",
+   "name": "The weather and the post",
+   "role": "Things that arrive",
+   "wants": "",
+   "look": {
+    "body": "#8b8f94",
+    "hat": "none"
+   }
+  }
+ ],
+ "acts": [
+  {
+   "days": [
+    1,
+    3
+   ],
+   "name": "The keys"
+  },
+  {
+   "days": [
+    4,
+    7
+   ],
+   "name": "First instalment"
+  },
+  {
+   "days": [
+    8,
+    14
+   ],
+   "name": "The rivals notice"
+  },
+  {
+   "days": [
+    15,
+    21
+   ],
+   "name": "The storm"
+  },
+  {
+   "days": [
+    22,
+    27
+   ],
+   "name": "The offer"
+  },
+  {
+   "days": [
+    28,
+    30
+   ],
+   "name": "The final weekend"
+  }
+ ],
+ "beats": [
+  {
+   "id": "keys",
+   "when": [
+    [
+     "day",
+     "==",
+     1
+    ]
+   ],
+   "speaker": "odile",
+   "title": "The keys",
+   "text": "The solicitor gave you two keys and a letter. “Dear one — the shop is yours. So, I’m afraid, are the arrears and the fridge. Pay them first; it is horrible, and then it is over. The regulars will tell you what they want by what they put back. Leave the bell alone. It sticks, but it’s friendly. — Odile”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Keep her name above the door",
+     "hint": "Older customers will remember",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "kept_name",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "odile",
+       "v": 1
+      }
+     ],
+     "default": true
+    },
+    {
+     "label": "Paint a fresh sign",
+     "hint": "$45; a clean start that newcomers notice",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -4500,
+       "label": "New sign"
+      },
+      {
+       "k": "flag",
+       "target": "new_name",
+       "v": 1
+      },
+      {
+       "k": "visitors",
+       "v": 1.06,
+       "days": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "palmquist1",
+   "when": [
+    [
+     "day",
+     "==",
+     2
+    ]
+   ],
+   "speaker": "ines",
+   "title": "First regular",
+   "text": "Mrs Palmquist taught half the street to read and corrects the other half. She has bread, tea and a purse that does not quite cover them. “My pension comes on Thursday week. Your aunt kept a little book.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Open the little book again",
+     "hint": "$14 of goods on trust",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -1400,
+       "label": "Mrs Palmquist’s tab"
+      },
+      {
+       "k": "flag",
+       "target": "tab",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "ines",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_ines",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Trade it for an hour’s dusting",
+     "hint": "Costs you some dignity between you; the shop is cleaner",
+     "effects": [
+      {
+       "k": "clean",
+       "v": 10
+      },
+      {
+       "k": "flag",
+       "target": "dusting",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "ines",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "label": "Explain that you can’t",
+     "hint": "Honest; money is tight",
+     "effects": [
+      {
+       "k": "standing",
+       "target": "ines",
+       "v": -1
+      },
+      {
+       "k": "flag",
+       "target": "no_tab",
+       "v": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "letter2",
+   "when": [
+    [
+     "day",
+     "==",
+     3
+    ]
+   ],
+   "speaker": "odile",
+   "title": "Behind the tea tin",
+   "text": "“Second letter! Good, you’ve moved the tins. Three things. Buy bread for today, not for hope. A dear price is forgiven once, a rude word never. And be careful of Casimir Dray — not because he is wicked, but because he is frightened, and frightened men sign things.”",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "dray1",
+   "when": [
+    [
+     "day",
+     "==",
+     4
+    ]
+   ],
+   "speaker": "dray",
+   "title": "The landlord’s terms",
+   "text": "Mr Dray does not take his hat off. “Your aunt never signed the new lease. Five years, rent fixed. Or month to month, as now, and we shall see.” He puts a pen on the counter and looks at the ceiling as if checking on somebody.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Sign for five years",
+     "hint": "$50 fee; rent cannot rise during the lease",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -5000,
+       "label": "Lease fee"
+      },
+      {
+       "k": "flag",
+       "target": "lease_signed",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dray",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Stay month to month",
+     "hint": "Free and flexible; rent may rise",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "lease_open",
+       "v": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tobias1",
+   "when": [
+    [
+     "day",
+     "==",
+     5
+    ]
+   ],
+   "speaker": "tobias",
+   "title": "A van full of eggs",
+   "text": "Tobias Reed from the Greenhollow Co-op is standing beside a van that has stopped being one. “Sixty dollars for a fan belt and a tow. I’m good for it. The hens can vouch.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Lend him the money",
+     "hint": "$60 now; no promise it returns",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -6000,
+       "label": "Loan to Tobias"
+      },
+      {
+       "k": "flag",
+       "target": "helped_tobias",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "tobias",
+       "v": 2
+      },
+      {
+       "k": "rel",
+       "target": "greenhollow",
+       "v": 12
+      }
+     ]
+    },
+    {
+     "label": "Deliver his eggs on foot",
+     "hint": "A slow day at the till",
+     "effects": [
+      {
+       "k": "service",
+       "v": -5,
+       "days": 1
+      },
+      {
+       "k": "flag",
+       "target": "helped_tobias",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "tobias",
+       "v": 1
+      },
+      {
+       "k": "rel",
+       "target": "greenhollow",
+       "v": 8
+      }
+     ]
+    },
+    {
+     "label": "Wish him luck",
+     "hint": "No cost; he understands, mostly",
+     "effects": [
+      {
+       "k": "rel",
+       "target": "greenhollow",
+       "v": -4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "juniper1",
+   "when": [
+    [
+     "day",
+     "==",
+     6
+    ]
+   ],
+   "speaker": "juniper",
+   "title": "A blank window",
+   "text": "Juniper Cole, sixteen, paint on both elbows. “Your window is really boring. I could do a mural. For free. Ish. I’d need to be here Saturday and I’m not very tidy.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Hand her the window",
+     "hint": "Free; she is not very tidy",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "mural",
+       "v": 1
+      },
+      {
+       "k": "clean",
+       "v": -14
+      },
+      {
+       "k": "standing",
+       "target": "juniper",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_juniper",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Pay her properly",
+     "hint": "$35 for paint and time; protects your floor",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -3500,
+       "label": "Mural commission"
+      },
+      {
+       "k": "flag",
+       "target": "mural",
+       "v": 1
+      },
+      {
+       "k": "flag",
+       "target": "mural_paid",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "juniper",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_juniper",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Keep the glass clear",
+     "hint": "People like to see in",
+     "effects": [
+      {
+       "k": "standing",
+       "target": "juniper",
+       "v": -1
+      },
+      {
+       "k": "clean",
+       "v": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instal1",
+   "when": [
+    [
+     "day",
+     "==",
+     7
+    ]
+   ],
+   "speaker": "bank",
+   "title": "First instalment",
+   "text": "The bank’s letter is polite in the way a locked door is polite. Three hundred dollars will be taken at closing tonight, and again every seventh day. Underneath, somebody has added in biro: “Good luck. My gran shopped there.”",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "dale1",
+   "when": [
+    [
+     "day",
+     "==",
+     8
+    ]
+   ],
+   "speaker": "dale",
+   "title": "Across the road",
+   "text": "Dale Crickmore of Penny Hutch brings his own mug. “Nice little place. I’ve got eleven of these. Tell you what: don’t start on my prices, I won’t start on yours. Shake on it, or don’t. I sleep fine either way.” He does not look like he sleeps fine.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Shake on it",
+     "hint": "He holds back his sales; people hear you made a deal",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "truce",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": 1
+      },
+      {
+       "k": "rep",
+       "v": -1
+      }
+     ]
+    },
+    {
+     "label": "“We’ll see who’s cheaper”",
+     "hint": "He will take it personally",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "feud",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": -2
+      },
+      {
+       "k": "rep",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Pour him a tea and change the subject",
+     "hint": "Nothing agreed, nothing broken",
+     "effects": [
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": 1
+      },
+      {
+       "k": "demand",
+       "target": "tea",
+       "v": 1.1,
+       "days": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tabback",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      9
+     ],
+     [
+      "flag:tab",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "ines",
+   "title": "The little book, balanced",
+   "text": "Mrs Palmquist counts out fourteen dollars, exactly, then two more “for the interest, don’t argue”. Behind her are six people from the library reading group. “I told them you were literate.”",
+   "effects": [
+    {
+     "k": "cash",
+     "v": 1600,
+     "label": "Mrs Palmquist’s tab repaid"
+    },
+    {
+     "k": "visitors",
+     "v": 1.08,
+     "days": 3
+    },
+    {
+     "k": "loyalty",
+     "v": 5
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "tabno",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      9
+     ],
+     [
+      "flag:no_tab",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "ines",
+   "title": "A cooler good morning",
+   "text": "Mrs Palmquist buys one stamp-sized item, in exact change. The library reading group walks past with bags from Okonjo’s Corner. Nobody is unkind about it. That is rather the trouble.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 0.97,
+     "days": 2
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "isolde1",
+   "when": [
+    [
+     "day",
+     "==",
+     10
+    ]
+   ],
+   "speaker": "isolde",
+   "title": "A card, embossed",
+   "text": "Isolde Verrell inspects a tin of biscuits as if it were a painting. “You have warmth. I have chandeliers. My customers ask for bread; yours will one day ask for silk. We might send people to one another. Or we might be tiresome.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Agree to recommend each other",
+     "hint": "A few luxury shoppers; she keeps the cream",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "verrell_ally",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "isolde",
+       "v": 2
+      },
+      {
+       "k": "visitors",
+       "v": 1.03,
+       "days": 10
+      }
+     ]
+    },
+    {
+     "label": "Prefer to compete",
+     "hint": "She respects that, icily",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "verrell_rival",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "isolde",
+       "v": -1
+      },
+      {
+       "k": "rep",
+       "v": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samuel1",
+   "when": [
+    [
+     "day",
+     "==",
+     11
+    ]
+   ],
+   "speaker": "samuel",
+   "title": "Okonjo’s Corner is closed",
+   "text": "It has not been closed on a weekday since 1994. Samuel Okonjo is sitting on the step with his back held very straight. “It will pass. It is only that the milk is inside the van, and I am not.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Unload his milk",
+     "hint": "A slow morning in your own shop",
+     "effects": [
+      {
+       "k": "service",
+       "v": -4,
+       "days": 1
+      },
+      {
+       "k": "flag",
+       "target": "helped_samuel",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "samuel",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_samuel",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Serve his customers today",
+     "hint": "More visitors; he will notice",
+     "effects": [
+      {
+       "k": "visitors",
+       "v": 1.2,
+       "days": 1
+      },
+      {
+       "k": "flag",
+       "target": "took_samuel",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "samuel",
+       "v": -1
+      }
+     ]
+    },
+    {
+     "label": "Send for the doctor",
+     "hint": "$25; the right thing, at a distance",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -2500,
+       "label": "Doctor"
+      },
+      {
+       "k": "standing",
+       "target": "samuel",
+       "v": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name1",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      12
+     ],
+     [
+      "flag:kept_name",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "walt",
+   "title": "Fenn’s",
+   "text": "Walt Hensley stops under the sign for the first time since the funeral. “I thought you’d change it.” He clears his throat for a while. “I’ve told the bowls club. They’re not fast, but there’s a lot of them.”",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 1.07,
+     "days": 3
+    },
+    {
+     "k": "loyalty",
+     "v": 6
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "name2",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      12
+     ],
+     [
+      "flag:new_name",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "dev",
+   "title": "New sign, new people",
+   "text": "Dev Arora, courier, leans his bicycle on your new paint. “Half my drops ask where this is. Easy to find now. The old lot grumble, but the old lot grumbled about decimal coins.”",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 1.05,
+     "days": 3
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "letter3",
+   "when": [
+    [
+     "day",
+     "==",
+     13
+    ]
+   ],
+   "speaker": "odile",
+   "title": "Under the till drawer",
+   "text": "“You found the third. I stuck it down because I was ashamed. I borrowed the twelve hundred for the roof, and the roof is Casimir’s, not ours. He said he would pay it back. He couldn’t. I never told anyone. You needn’t be angry. But you should know.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Ask Mr Dray about it, gently",
+     "hint": "He may open up later",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "knows_roof",
+       "v": 1
+      },
+      {
+       "k": "flag",
+       "target": "gentle_dray",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dray",
+       "v": 2
+      }
+     ]
+    },
+    {
+     "label": "Ask Mr Dray about it, loudly",
+     "hint": "$40 on the spot; it costs something else",
+     "effects": [
+      {
+       "k": "cash",
+       "v": 4000,
+       "label": "Dray, on account"
+      },
+      {
+       "k": "flag",
+       "target": "knows_roof",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dray",
+       "v": -2
+      }
+     ]
+    },
+    {
+     "label": "Keep it to yourself",
+     "hint": "Some letters are only letters",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "knows_roof",
+       "v": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev1",
+   "when": [
+    [
+     "day",
+     "==",
+     14
+    ]
+   ],
+   "speaker": "dev",
+   "title": "A shelf for parcels",
+   "text": "“People are never in,” says Dev. “I could leave parcels with you. They’d come to collect, and then, you know — crisps.” He gestures at the general idea of crisps.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Become a parcel point",
+     "hint": "More visitors every day; a slower till",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "parcels",
+       "v": 1
+      },
+      {
+       "k": "visitors",
+       "v": 1.06,
+       "days": 16
+      },
+      {
+       "k": "service",
+       "v": -1.5,
+       "days": 16
+      },
+      {
+       "k": "standing",
+       "target": "dev",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_dev",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Not enough room",
+     "hint": "He finds somewhere else",
+     "effects": [
+      {
+       "k": "standing",
+       "target": "dev",
+       "v": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dalefeud",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      15
+     ],
+     [
+      "flag:feud",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "dale",
+   "title": "He took it personally",
+   "text": "Penny Hutch has a new banner: CHEAPER THAN FENN’S. It is eleven metres long. Dale waves from beneath it with what might be affection.",
+   "effects": [
+    {
+     "k": "rival",
+     "target": "hutch",
+     "v": 0.93,
+     "days": 5
+    }
+   ],
+   "choices": [
+    {
+     "label": "Hang a smaller, funnier banner",
+     "hint": "$15; the street picks a side",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -1500,
+       "label": "Banner"
+      },
+      {
+       "k": "visitors",
+       "v": 1.05,
+       "days": 3
+      },
+      {
+       "k": "rep",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Ignore it",
+     "hint": "Some customers go and look",
+     "effects": [
+      {
+       "k": "visitors",
+       "v": 0.94,
+       "days": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daletruce",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      15
+     ],
+     [
+      "flag:truce",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "dale",
+   "title": "A quiet arrangement",
+   "text": "Dale has kept his word: no banners, no balloons. But the Echo has printed a letter asking why prices on Tanner’s Row all stopped moving on the same day.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Cut two prices in public",
+     "hint": "Ends the arrangement; restores some faith",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "truce",
+       "v": 0
+      },
+      {
+       "k": "rep",
+       "v": 2
+      },
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": -1
+      },
+      {
+       "k": "tolerance",
+       "target": "Food",
+       "v": 0.05,
+       "days": 3
+      }
+     ]
+    },
+    {
+     "label": "Say nothing",
+     "hint": "The arrangement holds; so does the doubt",
+     "effects": [
+      {
+       "k": "rep",
+       "v": -1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stormwarn",
+   "when": [
+    [
+     "day",
+     "==",
+     16
+    ]
+   ],
+   "speaker": "bank",
+   "title": "The barometer",
+   "text": "Odile’s barometer has gone round to a word you have never seen it use. The radio says tomorrow night. Along the Row, people are carrying things upstairs.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Prepare properly",
+     "hint": "$30 for sandbags and tape; halves what tomorrow can do",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -3000,
+       "label": "Storm preparations"
+      },
+      {
+       "k": "flag",
+       "target": "prepared",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "label": "Help the neighbours first",
+     "hint": "A tired, slow day; they will remember",
+     "effects": [
+      {
+       "k": "service",
+       "v": -4,
+       "days": 1
+      },
+      {
+       "k": "flag",
+       "target": "helped_row",
+       "v": 1
+      },
+      {
+       "k": "rep",
+       "v": 1.5
+      }
+     ]
+    },
+    {
+     "label": "Keep trading",
+     "hint": "Business as usual, for now",
+     "effects": []
+    }
+   ]
+  },
+  {
+   "id": "storm_cash",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      17
+     ],
+     [
+      "weak",
+      "==",
+      "cash"
+     ]
+    ]
+   },
+   "speaker": "bank",
+   "title": "The storm: the roof",
+   "text": "It found the weak place, as storms do. Rain is coming through the roof, and the drawer where a roof’s worth of money should be is mostly receipts.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 0.85,
+     "days": 1
+    }
+   ],
+   "choices": [
+    {
+     "label": "Pay for an emergency patch",
+     "hint": "$90; dry by noon",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -9000,
+       "label": "Roof patch"
+      }
+     ]
+    },
+    {
+     "label": "Ask the bank for a week",
+     "hint": "No cost today; interest: $4 a day more for ten days",
+     "effects": [
+      {
+       "k": "opcost",
+       "target": "upkeep",
+       "v": 1.27,
+       "days": 10
+      },
+      {
+       "k": "visitors",
+       "v": 0.9,
+       "days": 2
+      }
+     ]
+    },
+    {
+     "label": "Tarpaulin, rope and neighbours",
+     "hint": "Free; a wet, half-open shop",
+     "effects": [
+      {
+       "k": "visitors",
+       "v": 0.75,
+       "days": 2
+      },
+      {
+       "k": "clean",
+       "v": -20
+      },
+      {
+       "k": "stock",
+       "target": "Stationery",
+       "v": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm_stock",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      17
+     ],
+     [
+      "weak",
+      "==",
+      "stock"
+     ]
+    ]
+   },
+   "speaker": "bank",
+   "title": "The storm: the back room",
+   "text": "Three inches of water, and all that stock you were so pleased with standing in it. The boxes at the bottom have stopped being boxes.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 0.85,
+     "days": 1
+    }
+   ],
+   "choices": [
+    {
+     "label": "Save what you can by hand",
+     "hint": "Lose a sixth of your goods; you are exhausted",
+     "effects": [
+      {
+       "k": "stock",
+       "target": "all",
+       "v": 0.16
+      },
+      {
+       "k": "service",
+       "v": -4,
+       "days": 2
+      }
+     ]
+    },
+    {
+     "label": "Hire a pump",
+     "hint": "$80; lose very little",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -8000,
+       "label": "Pump hire"
+      },
+      {
+       "k": "stock",
+       "target": "all",
+       "v": 0.04
+      }
+     ]
+    },
+    {
+     "label": "Sell it damp and cheap",
+     "hint": "Lose a tenth, bring a crowd, look a little desperate",
+     "effects": [
+      {
+       "k": "stock",
+       "target": "all",
+       "v": 0.1
+      },
+      {
+       "k": "visitors",
+       "v": 1.2,
+       "days": 1
+      },
+      {
+       "k": "rep",
+       "v": -1.5
+      },
+      {
+       "k": "clean",
+       "v": -10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm_rep",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      17
+     ],
+     [
+      "weak",
+      "==",
+      "rep"
+     ]
+    ]
+   },
+   "speaker": "bank",
+   "title": "The storm: the dark street",
+   "text": "The whole Row is without power, and people are choosing whose door to knock on. It is quiet at yours. You had not realised how quiet.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 0.85,
+     "days": 1
+    }
+   ],
+   "choices": [
+    {
+     "label": "Open as a shelter",
+     "hint": "$45 of tea and blankets; people see the shop anew",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -4500,
+       "label": "Tea and blankets"
+      },
+      {
+       "k": "rep",
+       "v": 3
+      },
+      {
+       "k": "clean",
+       "v": -8
+      }
+     ]
+    },
+    {
+     "label": "Carry supplies door to door",
+     "hint": "No money; no trade to speak of today",
+     "effects": [
+      {
+       "k": "visitors",
+       "v": 0.55,
+       "days": 1
+      },
+      {
+       "k": "rep",
+       "v": 3.5
+      }
+     ]
+    },
+    {
+     "label": "Close and keep dry",
+     "hint": "A lost day",
+     "effects": [
+      {
+       "k": "visitors",
+       "v": 0.4,
+       "days": 1
+      },
+      {
+       "k": "rep",
+       "v": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tobiasback",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      18
+     ],
+     [
+      "flag:helped_tobias",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "tobias",
+   "title": "The first van through",
+   "text": "The road is still half river, but there is a van in it, wearing a new fan belt. “Bread, milk, eggs. No charge for the drive, and here’s your sixty.” He looks at the state of the floor. “Got a mop?”",
+   "effects": [
+    {
+     "k": "cash",
+     "v": 6000,
+     "label": "Tobias repays his debt"
+    },
+    {
+     "k": "clean",
+     "v": 15
+    },
+    {
+     "k": "cost",
+     "target": "Food",
+     "v": 0.85,
+     "days": 3
+    },
+    {
+     "k": "rel",
+     "target": "greenhollow",
+     "v": 8
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "tobiasnot",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      18
+     ],
+     [
+      "flag:helped_tobias",
+      "==",
+      0
+     ]
+    ]
+   },
+   "speaker": "tobias",
+   "title": "Other roads first",
+   "text": "The Greenhollow van goes by at eight with its lights on. It stops at Okonjo’s, then the school. It reaches you at noon. “Sorry,” says Tobias, and he is. “Had a list.”",
+   "effects": [
+    {
+     "k": "reliability",
+     "target": "greenhollow",
+     "v": -0.3,
+     "days": 3
+    },
+    {
+     "k": "demand",
+     "target": "Food",
+     "v": 1.15,
+     "days": 2
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "walt1",
+   "when": [
+    [
+     "day",
+     "==",
+     19
+    ]
+   ],
+   "speaker": "walt",
+   "title": "Two sugars",
+   "text": "Walt has not been in for four days. Mrs Palmquist has noticed; so, it turns out, have you. He answers the door in his coat. “Bit of a chest. Didn’t like to ask.” The cupboard behind him has a tin of mustard in it.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Take him a bag every morning",
+     "hint": "$30 over the week and an early start",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -3000,
+       "label": "Walt’s groceries"
+      },
+      {
+       "k": "flag",
+       "target": "helped_walt",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "walt",
+       "v": 2
+      },
+      {
+       "k": "flag",
+       "target": "kind_walt",
+       "v": 1
+      },
+      {
+       "k": "service",
+       "v": -2,
+       "days": 3
+      }
+     ]
+    },
+    {
+     "label": "Set up a rota with the regulars",
+     "hint": "Costs nothing but asking",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "helped_walt",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "walt",
+       "v": 1
+      },
+      {
+       "k": "flag",
+       "target": "kind_walt",
+       "v": 1
+      },
+      {
+       "k": "service",
+       "v": -3,
+       "days": 1
+      }
+     ]
+    },
+    {
+     "label": "Leave a card",
+     "hint": "He keeps it on the mantelpiece",
+     "effects": [
+      {
+       "k": "standing",
+       "target": "walt",
+       "v": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mural1",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      20
+     ],
+     [
+      "flag:mural",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "juniper",
+   "title": "The window looks back",
+   "text": "Juniper has finished. It is the whole Row, storm and all, everyone carrying something for someone else. You are in it, holding a mop. By ten there are people photographing it; by eleven, a queue.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 1.15,
+     "days": 4
+    },
+    {
+     "k": "rep",
+     "v": 1.5
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "mural0",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      20
+     ],
+     [
+      "flag:mural",
+      "==",
+      0
+     ]
+    ]
+   },
+   "speaker": "juniper",
+   "title": "Somebody else’s window",
+   "text": "There is a crowd outside Maison Verrell. Juniper is on a ladder, painting the whole Row, storm and all. She has left a gap where your shop is. “I didn’t know what to put,” she says.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 0.95,
+     "days": 2
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "bettina1",
+   "when": [
+    [
+     "day",
+     "==",
+     21
+    ]
+   ],
+   "speaker": "bettina",
+   "title": "Trust, itemised",
+   "text": "Bettina Marlow has driven here herself. “The storm took my north warehouse. I’m asking my good accounts to pay a little ahead this week. You’re not obliged. Your aunt would have said yes, then sworn at me.”",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Pay ahead",
+     "hint": "$70 now; better prices for the rest of the month",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -7000,
+       "label": "Advance to Marlow"
+      },
+      {
+       "k": "flag",
+       "target": "trusted_bettina",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "bettina",
+       "v": 2
+      },
+      {
+       "k": "rel",
+       "target": "marlow",
+       "v": 18
+      },
+      {
+       "k": "cost",
+       "target": "Household",
+       "v": 0.92,
+       "days": 9
+      },
+      {
+       "k": "cost",
+       "target": "Food",
+       "v": 0.95,
+       "days": 9
+      }
+     ]
+    },
+    {
+     "label": "Say you can’t",
+     "hint": "True, and she knows it",
+     "effects": [
+      {
+       "k": "rel",
+       "target": "marlow",
+       "v": -5
+      }
+     ]
+    },
+    {
+     "label": "Swear at her, then say yes to half",
+     "hint": "$35; she laughs for the first time this week",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -3500,
+       "label": "Advance to Marlow"
+      },
+      {
+       "k": "flag",
+       "target": "trusted_bettina",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "bettina",
+       "v": 2
+      },
+      {
+       "k": "rel",
+       "target": "marlow",
+       "v": 10
+      },
+      {
+       "k": "cost",
+       "target": "Household",
+       "v": 0.96,
+       "days": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redev",
+   "when": [
+    [
+     "day",
+     "==",
+     22
+    ]
+   ],
+   "speaker": "dev",
+   "title": "Notice of intent",
+   "text": "Dev has a sheaf of envelopes, all the same. BELLWEATHER QUARTER: 214 APARTMENTS, A PLAZA, “CURATED RETAIL”. The drawing shows the Row with no Row in it. “I’m delivering my own eviction,” he says. “Signed for it and everything.”",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "dray2a",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      23
+     ],
+     {
+      "any": [
+       [
+        "flag:gentle_dray",
+        "==",
+        1
+       ],
+       [
+        "flag:lease_signed",
+        "==",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "speaker": "dray",
+   "title": "What the ceiling was",
+   "text": "Mr Dray takes off his hat. “I was born upstairs. That’s what I look at. The roof loan was mine; she paid it and never said. They have offered me enough to stop being ashamed.” He turns the hat round. “I haven’t signed yet. I wanted to see what you’d do.”",
+   "effects": [
+    {
+     "k": "flag",
+     "target": "dray_soft",
+     "v": 1
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "dray2b",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      23
+     ],
+     {
+      "any": [
+       {
+        "all": [
+         [
+          "flag:gentle_dray",
+          "==",
+          0
+         ],
+         [
+          "flag:lease_signed",
+          "==",
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "speaker": "dray",
+   "title": "A man in a hurry",
+   "text": "Mr Dray keeps his hat on. “It’s a good offer. The roof alone will finish me.” He looks at the ceiling again, and this time you see he is not checking the ceiling. Someone was small up there once. “They’ll be coming to you next,” he says.",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "offer1",
+   "when": [
+    [
+     "day",
+     "==",
+     24
+    ]
+   ],
+   "speaker": "agent",
+   "title": "The offer",
+   "text": "The woman from Bellweather Quarter has excellent shoes. “We’d buy your interest. The loan cleared, two thousand dollars to you, and you’d never have to think about bread again.” She leaves the paper square to the edge of the counter.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Accept, and close the shop",
+     "hint": "Ends the campaign now",
+     "effects": [
+      {
+       "k": "sell"
+      }
+     ],
+     "confirm": "This ends your campaign: the loan is cleared, you receive $2,000 and the shop closes for good."
+    },
+    {
+     "label": "Decline",
+     "hint": "The shop stays yours, with everything that means",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "declined",
+       "v": 1
+      },
+      {
+       "k": "rep",
+       "v": 1.5
+      }
+     ]
+    },
+    {
+     "label": "Ask for time",
+     "hint": "She will be back on Day 26",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "asked_time",
+       "v": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rivals",
+   "when": [
+    [
+     "day",
+     "==",
+     25
+    ]
+   ],
+   "speaker": "samuel",
+   "title": "A meeting above the bakery",
+   "text": "Samuel, Isolde and Dale are in one room, which nobody can remember happening. “One objection, four signatures,” says Samuel. “They can move one shop. They cannot move a street.” Dale is studying his mug. “I’ll sign if you sign,” he tells you.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Sign with them",
+     "hint": "$25 towards a lawyer; rivals ease off",
+     "effects": [
+      {
+       "k": "cash",
+       "v": -2500,
+       "label": "Legal fund"
+      },
+      {
+       "k": "flag",
+       "target": "alliance",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "samuel",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "isolde",
+       "v": 1
+      },
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": 1
+      },
+      {
+       "k": "rep",
+       "v": 1.5
+      }
+     ]
+    },
+    {
+     "label": "Fight it alone",
+     "hint": "Your name in the Echo, their backs turned",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "alone",
+       "v": 1
+      },
+      {
+       "k": "visitors",
+       "v": 1.08,
+       "days": 4
+      },
+      {
+       "k": "standing",
+       "target": "samuel",
+       "v": -1
+      },
+      {
+       "k": "standing",
+       "target": "isolde",
+       "v": -1
+      },
+      {
+       "k": "standing",
+       "target": "dale",
+       "v": -1
+      }
+     ]
+    },
+    {
+     "label": "Stay out of it",
+     "hint": "Quiet, and noticed",
+     "effects": [
+      {
+       "k": "rep",
+       "v": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offer2",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      26
+     ],
+     [
+      "flag:asked_time",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "agent",
+   "title": "The offer, revised",
+   "text": "“I’ll be frank, they’re nervous. Two thousand four hundred, and the loan.” She has brought a pen this time. Outside, Mrs Palmquist is pretending to read a bus timetable with extraordinary attention.",
+   "effects": [],
+   "choices": [
+    {
+     "label": "Accept, and close the shop",
+     "hint": "Ends the campaign now",
+     "effects": [
+      {
+       "k": "sell",
+       "v": 240000
+      }
+     ],
+     "confirm": "This ends your campaign: the loan is cleared, you receive $2,400 and the shop closes for good."
+    },
+    {
+     "label": "Decline",
+     "hint": "She almost looks relieved",
+     "effects": [
+      {
+       "k": "flag",
+       "target": "declined",
+       "v": 1
+      },
+      {
+       "k": "rep",
+       "v": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "letter4",
+   "when": [
+    [
+     "day",
+     "==",
+     27
+    ]
+   ],
+   "speaker": "odile",
+   "title": "The last letter",
+   "text": "“This one was in the bell, wasn’t it. I told you it stuck. I never wanted you to save the shop, you know. I wanted you to have somewhere people would notice if you didn’t turn up. If you’ve got that, the rest is only bread. — O.”",
+   "effects": [
+    {
+     "k": "rep",
+     "v": 0.5
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "festival",
+   "when": [
+    [
+     "day",
+     "==",
+     28
+    ]
+   ],
+   "speaker": "juniper",
+   "title": "Lanterns",
+   "text": "They go up overnight: paper lanterns the length of the Row, one for every household. The last instalment leaves your account at closing. In between there are more people on the street than you have ever seen, and all of them want something.",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "waltback",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      29
+     ],
+     [
+      "flag:helped_walt",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "walt",
+   "title": "Walt’s table",
+   "text": "Walt has put a table outside your door, with a cloth. “Free tea,” says the sign, and beneath it, smaller, “buy something though.” He is wearing a tie. He has forty friends from the bowls club and he is introducing them to you one at a time.",
+   "effects": [
+    {
+     "k": "visitors",
+     "v": 1.12,
+     "days": 2
+    },
+    {
+     "k": "rep",
+     "v": 1.5
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "waltgone",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      29
+     ],
+     [
+      "flag:helped_walt",
+      "==",
+      0
+     ]
+    ]
+   },
+   "speaker": "walt",
+   "title": "An empty doorway",
+   "text": "Walt watches the lanterns from his window. Your card is on the sill. He raises a hand when he sees you looking, then the curtain moves back.",
+   "effects": [],
+   "choices": []
+  },
+  {
+   "id": "samuelback",
+   "when": {
+    "all": [
+     [
+      "day",
+      "==",
+      29
+     ],
+     [
+      "flag:helped_samuel",
+      "==",
+      1
+     ]
+    ]
+   },
+   "speaker": "samuel",
+   "title": "Milk, returned",
+   "text": "Samuel arrives with a crate on each shoulder and his back perfectly straight. “You will run out by three,” he says. “Everyone does, the first year.” He will not hear about money. “You unloaded my van. This is only the same milk.”",
+   "effects": [
+    {
+     "k": "cost",
+     "target": "milk",
+     "v": 0.6,
+     "days": 2
+    },
+    {
+     "k": "cost",
+     "target": "bread",
+     "v": 0.75,
+     "days": 2
+    },
+    {
+     "k": "visitors",
+     "v": 1.04,
+     "days": 2
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "eve",
+   "when": [
+    [
+     "day",
+     "==",
+     30
+    ]
+   ],
+   "speaker": "odile",
+   "title": "The last lantern",
+   "text": "You turn the sign to OPEN for the thirtieth time. The bell sticks. There is a lantern over your door that you did not put there; the writing on it is in four different hands. Whatever tonight’s ledger says, somebody noticed that you turned up.",
+   "effects": [],
+   "choices": []
+  }
+ ],
+ "endings": [
+  {
+   "id": "closed",
+   "name": "Closed",
+   "when": [
+    [
+     "insolvent",
+     "==",
+     1
+    ]
+   ],
+   "text": "You turn the sign round for the last time and find you know exactly which floorboard to avoid in the dark. People come by with cake, which is no use at all, and is the kindest thing that has happened to you. A shop can close. What you learned in it stays open."
+  },
+  {
+   "id": "sold",
+   "name": "Sold up",
+   "when": [
+    [
+     "sold",
+     "==",
+     1
+    ]
+   ],
+   "text": "The cheque clears on a Tuesday. You keep the bell. The Row goes quiet in stages, and then loud, and then it is somewhere else. You did sums that Odile never dared to do, and they came out. Some mornings you still wake at six, listening for a delivery."
+  },
+  {
+   "id": "finest",
+   "name": "Bellweather’s finest",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ],
+    [
+     "rank",
+     "<=",
+     1
+    ]
+   ],
+   "text": "The Echo runs the Independent Index on page one: a line of shops, and yours at the top of it. Thirty days ago there were ten tins of coffee and a letter. Now the loan is a page you can tear out, and three rivals have come to your counter to pretend they were passing."
+  },
+  {
+   "id": "proud",
+   "name": "Independent and proud",
+   "when": [
+    [
+     "loan",
+     "<=",
+     0
+    ]
+   ],
+   "text": "The bank writes one last time, to say it has nothing more to say. The shop is yours: the shelves, the draughts, the bell that sticks. You are not the biggest name in Bellweather. You are the one that owes nobody anything, and it shows in how you stand."
+  },
+  {
+   "id": "standing",
+   "name": "Still standing",
+   "when": [],
+   "text": "There is still a number in red at the bottom of the ledger, and you have stopped being afraid of it. Thirty days ago nobody would have lent this shop a ladder. Now the bank is willing to talk, the lights are on, and it is somehow already time to order the bread."
+  }
+ ],
+ "epilogue": [
+  {
+   "when": [
+    [
+     "rep",
+     ">=",
+     80
+    ]
+   ],
+   "text": "People give directions by you now. “Past Fenn’s,” they say, as though it had always been there, and it had."
+  },
+  {
+   "when": [
+    [
+     "rep",
+     "<",
+     40
+    ]
+   ],
+   "text": "The street has not quite made up its mind about you. It is a slow street. Give it time."
+  },
+  {
+   "when": [
+    [
+     "flag:alliance",
+     "==",
+     1
+    ]
+   ],
+   "text": "The objection went in with four signatures on it. The plaza has been moved to a car park that nobody loved."
+  },
+  {
+   "when": [
+    [
+     "flag:alone",
+     "==",
+     1
+    ]
+   ],
+   "text": "You fought the Quarter alone, and the Echo loved it. The other shopkeepers nod to you. They do not cross the road."
+  },
+  {
+   "when": [
+    [
+     "flag:dray_soft",
+     "==",
+     1
+    ]
+   ],
+   "text": "Mr Dray had the roof done in the spring. He comes in on Fridays and no longer looks at the ceiling."
+  },
+  {
+   "when": [
+    [
+     "flag:helped_walt",
+     "==",
+     1
+    ]
+   ],
+   "text": "Walt’s table became permanent. The council wrote to object, and Mrs Palmquist sent the letter back, marked."
+  },
+  {
+   "when": [
+    [
+     "flag:mural",
+     "==",
+     1
+    ]
+   ],
+   "text": "Juniper’s window won something. She has started on the wall of the bakery and is asking about ladders."
+  },
+  {
+   "when": [
+    [
+     "flag:helped_samuel",
+     "==",
+     1
+    ]
+   ],
+   "text": "Samuel’s granddaughter now minds the Corner on weekdays, and rings you when she runs out of milk."
+  },
+  {
+   "when": [
+    [
+     "flag:feud",
+     "==",
+     1
+    ],
+    [
+     "standing:dale",
+     "<=",
+     -1
+    ]
+   ],
+   "text": "Dale’s eleven-metre banner is still up. He asked, privately, where you had yours made."
+  },
+  {
+   "when": [
+    [
+     "flag:trusted_bettina",
+     "==",
+     1
+    ]
+   ],
+   "text": "Bettina Marlow delivers yours first. She says it is the route. It is not the route."
+  },
+  {
+   "when": [
+    [
+     "flag:verrell_ally",
+     "==",
+     1
+    ]
+   ],
+   "text": "Isolde sends people to you for bread. You send people to her for everything they do not need."
+  },
+  {
+   "when": [
+    [
+     "flag:parcels",
+     "==",
+     1
+    ]
+   ],
+   "text": "Dev’s parcel shelf holds, at last count, nine parcels, one cello bow and somebody’s house keys."
+  },
+  {
+   "when": [
+    [
+     "flag:tab",
+     "==",
+     1
+    ]
+   ],
+   "text": "Odile’s little book is back under the till. It balances, more or less, which is how she liked it."
+  },
+  {
+   "when": [
+    [
+     "flag:no_tab",
+     "==",
+     1
+    ]
+   ],
+   "text": "Mrs Palmquist still corrects your chalkboard. You have decided to take it as affection."
+  }
+ ],
+ "tutorial": [
+  {
+   "day": 1,
+   "phase": "morning",
+   "text": "Welcome. Today is about one thing: stock. Read the morning page, then press “Next: Buy”."
+  },
+  {
+   "day": 1,
+   "phase": "buy",
+   "text": "You have six products and twelve shelf slots. Press “Restock to target” to fill the gaps, but keep some cash for tonight’s costs and next week’s instalment."
+  },
+  {
+   "day": 1,
+   "phase": "arrange",
+   "text": "Anything you bought needs a slot before people can see it. “Fill empty slots” does it for you; you can move things later."
+  },
+  {
+   "day": 1,
+   "phase": "price",
+   "text": "Prices start at the reference price. Leave them for today."
+  },
+  {
+   "day": 1,
+   "phase": "market",
+   "text": "Marketing can wait. Go straight to opening."
+  },
+  {
+   "day": 1,
+   "phase": "open",
+   "text": "Watch what people put back. At closing you will see every lost sale and its reason."
+  },
+  {
+   "day": 1,
+   "phase": "close",
+   "text": "This is the ledger. The first line tells you what mattered most. Then start Day 2."
+  },
+  {
+   "day": 2,
+   "phase": "price",
+   "text": "Today: prices. If yesterday’s report said “too expensive”, try a few cents lower. If shelves emptied, try a few cents higher."
+  },
+  {
+   "day": 2,
+   "phase": "close",
+   "text": "Compare the best and worst products. Margin only counts when something sells."
+  },
+  {
+   "day": 3,
+   "phase": "arrange",
+   "text": "Today: position. The middle row is eye level and sells better, window shelves draw people in, and shelves by the till catch impulse buyers."
+  },
+  {
+   "day": 3,
+   "phase": "market",
+   "text": "One campaign a day at most. It only pays if you have the stock to serve the extra visitors."
+  }
+ ]
+}
