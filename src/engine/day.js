@@ -141,7 +141,8 @@ export function closeDay(C, S, fx) {
   S.assets = S.assets.filter(a => a.days > 0);
   if (S.loan > 0) {
     post(S, 'interest', Math.round(S.loan * E.loan.dailyInterest), 'Loan interest');
-    if (S.day % E.loan.everyDays === 0) { const a = Math.min(E.loan.instalment, S.loan); post(S, 'principal', a, 'Loan instalment'); fx.push({ type: 'instalment', amount: a }); }
+    if (S.day % E.loan.everyDays === 0 && S.defer) { S.deferrals++; post(S, 'interest', E.loan.deferFee, 'Fee for a late instalment'); }
+    else if (S.day % E.loan.everyDays === 0) { const a = Math.min(E.loan.instalment, S.loan); post(S, 'principal', a, 'Loan instalment'); fx.push({ type: 'instalment', amount: a }); }
   }
   settlePayables(C, S, fx);
   if (S.features.story || S.features.events || S.promises.length) reviewPromises(C, S, fx);
@@ -161,7 +162,7 @@ export function closeDay(C, S, fx) {
   const T = S.totals; T.visitors += H.visitors; T.bestVisitors = Math.max(T.bestVisitors, H.visitors); T.totalRevenue = T.revenue; T.totalSales = T.sales;
   if (rep.net > 0) { T.profitableDays++; const ratio = S.shops[S.active].open ? context(C, S, S.shops[S.active]).avgRatio : 1; if (ratio <= 0.95) T.cheapProfitDays++; if (ratio >= 1.05) T.dearProfitDays++; }
   T.bestProfit = Math.max(T.bestProfit, rep.net); if (!S.shops.some(x => x.staff.length)) T.bestSoloProfit = Math.max(T.bestSoloProfit, rep.net);
-  if (!H.lost.stockout && H.visitors >= 40) T.cleanDay = 1;
+  if (!H.lost.stockout && H.visitors >= 80) T.cleanDay = 1;
   const fresh = Object.keys(rep.products).some(p => rep.products[p].units && C.product[p].shelfLifeDays); T.noWasteStreak = rep.writeoffs || !fresh ? 0 : T.noWasteStreak + 1;
   if (S.features.rivals) { const table = standings(C, S); S.rank = table.findIndex(r => r.id === 'player') + 1; H.rank = S.rank; H.index = table.map(r => [r.id, Math.round(r.index * 10) / 10, Math.round(r.share * 10) / 10]); }
   for (const h of S.history.slice(0, -4)) if (h.lostBy) { S.history[S.history.indexOf(h)] = { ...h, lostBy: undefined }; }
@@ -193,7 +194,7 @@ export function morning(C, S, fx) { // runs at the start of every day, including
   for (const shop of S.shops) { const lost = expire(C, S, shop); for (const l of lost) fx.push({ type: 'spoil', p: l.p, q: l.q, expired: true }); }
   if (S.features.market && S.day > 1) for (const c of C.categories) {
     const s = C.eco.suppliers, move = between(S, -s.drift, s.drift), old = S.drift[c] ?? 1; S.drift[c] = clamp(old + move, s.driftLow, s.driftHigh);
-    if (Math.abs(move) > s.drift * 0.8) S.news.push({ text: `${c} costs are ${move > 0 ? 'up' : 'down'} a little after ${CAUSES[move > 0 ? 'up' : 'down'][Math.floor(rnd(S) * 4)]}.`, tone: move > 0 ? 'bad' : 'good' });
+    if (Math.abs(move) > s.drift * 0.8 && C.products.some(p => p.category === c && (S.adopted.includes(p.id) || productOpen(C, S, p.id)))) S.news.push({ text: `${c} costs are ${move > 0 ? 'up' : 'down'} a little after ${CAUSES[move > 0 ? 'up' : 'down'][Math.floor(rnd(S) * 4)]}.`, tone: move > 0 ? 'bad' : 'good' });
   }
   const f = S.features.events ? festivalNow(C, S) : null;
   if (f) S.news.push({ text: `${f.name} is on. The streets are full.`, tone: 'good' });
@@ -205,7 +206,7 @@ export function morning(C, S, fx) { // runs at the start of every day, including
 export function nextDay(C, S, fx) {
   const last = S.mode === 'campaign' ? C.eco.campaignDays : S.mode === 'challenge' ? C.scenario[S.scenario].days : Infinity;
   if (S.day >= last) { finish(C, S, fx); return; }
-  S.day++; S.phase = 'morning'; S.news = []; S.pending = null; S.attention = C.eco.service.attention; S.unattended = [];
+  S.day++; S.phase = 'morning'; S.defer = false; S.news = []; S.pending = null; S.attention = C.eco.service.attention; S.unattended = [];
   for (const shop of S.shops) { shop.open = null; shop.campaign = null; shop.promos = shop.keepPromos ? shop.promos : {}; }
   S.effects = S.effects.map(e => ({ ...e, left: e.left - 1 })).filter(e => e.left > 0);
   compact(S);

@@ -14,6 +14,7 @@ export function playFull(o, seed, difficulty = 'normal', opt = {}) {
     const spare = S.loan > 0 && S.day % 7 >= 5 ? 30000 : 0;
     if (S.day >= 4 && S.cash > 70000 + spare) S = attempt(S, { type: 'upgrade', id: 'lighting' });
     if (S.day >= 6 && S.cash > 80000 + spare && shop().shelves.length < (o.shelves ?? 8)) S = attempt(S, { type: 'upgrade', id: 'shelf' });
+    if (o.defer && S.day === 28) S = attempt(S, { type: 'defer', on: true });
     if (o.checkout && S.day >= 9 && S.cash > 90000 + spare) S = attempt(S, { type: 'upgrade', id: 'checkout1' });
     if (o.cashier && S.day >= 10 && S.cash > 70000 && !shop().staff.length) { const c = S.candidates.find(x => x.role === 'cashier'); if (c) S = attempt(S, { type: 'hire', id: c.id }); }
     if (o.clean) S = attempt(S, { type: 'cleaning', on: true }); else S = attempt(S, { type: 'sweep' });

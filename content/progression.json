@@ -415,7 +415,7 @@
   {
    "id": "no_empties",
    "name": "Nothing Missing",
-   "text": "Close a day of 40 visitors with no stock-outs",
+   "text": "Close a day of 80 visitors with no stock-outs",
    "when": [
     [
      "cleanDay",

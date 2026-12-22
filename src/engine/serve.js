@@ -131,7 +131,7 @@ export function serveNext(C, S, shop, ctx, fx, quiet) {
   const rec = { i, t, type: type.id, items, wait: Math.round(wait), start, end, left, sat: Math.round(sat), spent, look: Math.floor(hash(S.seed, S.day * 1000 + i) >>> 0) % 97 };
   o.recent.push(rec); if (o.recent.length > 8) o.recent.shift();
   if (!quiet) fx.push({ type: 'visitor', rec });
-  if (S.features.events && S.shops[S.active] === shop && o.asks < 3 && !left) maybeAsk(C, S, shop, type, items, fx, rec);
+  if (S.features.events && S.shops[S.active] === shop && o.asks < 2 && !left) maybeAsk(C, S, shop, type, items, fx, rec);
 }
 
 function maybeAsk(C, S, shop, type, items, fx, rec) {

@@ -99,12 +99,12 @@ test('all five endings are reachable by playing', () => {
   found.add(playFull({ ...BOTS.reference, choose: sell }, 'end1').ending);
   for (let s = 0; s < 30 && !(found.has('finest') && found.has('proud')); s++) found.add(playFull(BOTS.reference, 'e' + s).ending), found.add(playFull(BOTS.low, 'e' + s).ending);
   let S = engine.newGame({ seed: 'broke' }); S = run(S, { type: 'repay', amount: S.loan }); while (S.phase !== 'ended') { S = wholeDay(S); if (S.phase !== 'ended') S = run(S, { type: 'nextDay' }); } found.add(S.ending);
-  assert.ok(['closed', 'sold', 'finest', 'proud'].every(x => found.has(x)), [...found].join());
+  found.add(playFull({ ...BOTS.reference, defer: true }, 'late').ending);
+  assert.ok(['closed', 'sold', 'finest', 'proud', 'standing'].every(x => found.has(x)), [...found].join());
 });
-test('"still standing": surviving with debt, when the last instalment cannot clear the loan', () => {
-  // Instalments clear $1,200 by Day 28, so debt remains only if a loan is larger than that; the rule itself is tested on a real Day 30.
-  const { trail } = playFull(BOTS.reference, 'stand'); let S = structuredClone(trail.at(-2)); S = run(S, { type: 'nextDay' }); S.loan += 5000; S.opening.loan += 5000; S.opening.equity -= 5000;
-  S = run(wholeDay(S), { type: 'nextDay' }); assert.equal(S.ending, 'standing'); assert.deepEqual(engine.audit(S), []);
+test('a deferred instalment costs a fee, keeps the debt, and is allowed twice', () => {
+  let S = rich(game()); const at = d => { while (S.day < d) S = next(S); }; at(7); S = wholeDay(run(S, { type: 'defer', on: true })); assert.equal(S.loan, 120000); assert.equal(engine.report(S).interest, 1200 + 1500); assert.deepEqual(engine.audit(S), []);
+  S = run(S, { type: 'nextDay' }); assert.match(engine.check(S, { type: 'defer', on: true }), /No instalment/); at(14); S = next(run(S, { type: 'defer', on: true })); at(21); assert.match(engine.check(S, { type: 'defer', on: true }), /patient twice/);
 });
 test('story: at most two beats a day, and earlier choices return at least five days later', () => {
   const { S } = playFull({ ...BOTS.reference, choose: () => 0 }, 'story-a', 'normal'); const by = {};

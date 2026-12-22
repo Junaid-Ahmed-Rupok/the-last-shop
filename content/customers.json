@@ -143,7 +143,7 @@
    "types": [
     "difficult"
    ],
-   "chance": 0.4,
+   "chance": 0.22,
    "needsPurchase": true,
    "text": "“This is not what I expected. I want my money back.”",
    "choices": [
@@ -176,7 +176,7 @@
     "difficult",
     "impatient"
    ],
-   "chance": 0.12,
+   "chance": 0.05,
    "needsPurchase": false,
    "text": "“Is there anyone in charge here? I have been overlooked twice.”",
    "choices": [
@@ -206,7 +206,7 @@
     "budget",
     "bargain"
    ],
-   "chance": 0.05,
+   "chance": 0.02,
    "needsPurchase": true,
    "text": "A small hand spreads coins on the counter. It is a dollar short.",
    "choices": [
@@ -231,7 +231,7 @@
     "loyal",
     "regular"
    ],
-   "chance": 0.035,
+   "chance": 0.015,
    "needsPurchase": true,
    "text": "“These bags are heavier than they used to be. Is it still raining out there?”",
    "choices": [
@@ -257,7 +257,7 @@
     "luxury",
     "loyal"
    ],
-   "chance": 0.04,
+   "chance": 0.02,
    "needsPurchase": false,
    "text": "“I have eleven people arriving in an hour and nothing in. Can you put something together?”",
    "choices": [
@@ -272,6 +272,114 @@
      "label": "Point them to the shelves",
      "hint": "No time lost",
      "service": -1,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "cheaper",
+   "types": [
+    "bargain",
+    "budget"
+   ],
+   "chance": 0.025,
+   "needsPurchase": false,
+   "text": "“It is cheaper across the road. I am only saying.”",
+   "choices": [
+    {
+     "label": "Knock a dollar off",
+     "hint": "Costs $1; they will be back, and they will ask again",
+     "cost": 100,
+     "service": 8,
+     "rep": -0.1
+    },
+    {
+     "label": "“They don’t know your name”",
+     "hint": "Charming, two times in three",
+     "chance": 0.66,
+     "service": 9,
+     "fail": -7
+    },
+    {
+     "label": "Smile and shrug",
+     "hint": "No cost",
+     "service": -2,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "recipe",
+   "types": [
+    "regular",
+    "loyal",
+    "luxury"
+   ],
+   "chance": 0.02,
+   "needsPurchase": false,
+   "text": "“My sister-in-law is coming. What would you cook, for somebody you would like to impress and also to leave early?”",
+   "choices": [
+    {
+     "label": "Plan the whole menu with them",
+     "hint": "Six minutes; a customer for life",
+     "minutes": 6,
+     "service": 12,
+     "rep": 0.2
+    },
+    {
+     "label": "“Soup”",
+     "hint": "Quick, sound advice",
+     "service": 2,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "stamp",
+   "types": [
+    "impatient",
+    "impulse"
+   ],
+   "chance": 0.03,
+   "needsPurchase": false,
+   "text": "“Do you do photocopies? Keys? Could you at least look after this parcel until four?”",
+   "choices": [
+    {
+     "label": "Take the parcel",
+     "hint": "Two minutes and a little floor space",
+     "minutes": 2,
+     "service": 9
+    },
+    {
+     "label": "Point them to the library",
+     "hint": "No time lost",
+     "service": -1,
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "spill",
+   "types": [
+    "impulse",
+    "difficult",
+    "regular"
+   ],
+   "chance": 0.02,
+   "needsPurchase": true,
+   "text": "There is a sound like a small wave, and then a very quiet “sorry”. It was the milk.",
+   "choices": [
+    {
+     "label": "Laugh, mop, replace it",
+     "hint": "Three minutes and about $2",
+     "minutes": 3,
+     "cost": 200,
+     "service": 12
+    },
+    {
+     "label": "Ask them to pay for it",
+     "hint": "Within your rights",
+     "service": -14,
      "default": true
     }
    ]

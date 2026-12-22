@@ -19,6 +19,7 @@ export function applyEffects(C, S, list, title, days, fx, capCash = true) {
       case 'morale': for (const p of shop.staff) p.morale = clamp(p.morale + e.v, 0, 100); break;
       case 'standing': S.standing[e.target] = (S.standing[e.target] ?? 0) + e.v; break;
       case 'flag': S.flags[e.target] = e.v; if (/^kind_/.test(e.target) && e.v) S.totals.kindness++; break;
+      case 'weather': if (e.v === 2) S.forecast = e.target; else S.weather = e.target; break; // 1 = today, 2 = tomorrow
       case 'rent': S.rentExtra += e.v; break;
       case 'loyalty': S.loyalty = clamp(S.loyalty + e.v, 0, 100); break;
       case 'stock':

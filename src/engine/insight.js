@@ -1,7 +1,7 @@
 // Read-only helpers for the interface: restock plans, measured upgrade effects and the closing advice.
 import { cloneState, hash, clamp, money } from './util.js';
 import { report } from './ledger.js';
-import { units, slotCounts, slotCapacity, autoAssign, fillSlots } from './shop.js';
+import { units, slotCounts, slotCapacity, fillSlots, priceOf, referencePrice, presentation } from './shop.js';
 import { unitCost, productOpen, supplierOpen } from './suppliers.js';
 import { openShop, runRest } from './day.js';
 
@@ -48,24 +48,35 @@ export function advice(C, S) {
   const opex = Object.entries(r.causes).filter(x => !['Rent', 'Utilities', 'Insurance and upkeep'].includes(x[0])).sort((a, b) => b[1] - a[1])[0];
   const wasted = list.filter(x => x[1].writeoff).sort((a, b) => b[1].writeoff - a[1].writeoff);
   const best = list.map(([p, v]) => [p, v.revenue - v.cogs]).sort((a, b) => b[1] - a[1]);
-  const L = h?.lost ?? {}, fixed = r.rent + r.utilities + r.upkeep;
+  const L = h?.lost ?? {}, fixed = r.rent + r.utilities + r.upkeep + r.interest, low = t => t.charAt(0).toLowerCase() + t.slice(1);
   const start = up ? (m === 0 ? 'You broke even today' : `You made ${money(m)} today`) : `You lost ${money(m)} today`;
   if (!up) {
-    const c = [[r.writeoffs, () => `mostly because ${money(r.writeoffs)} of ${wasted.slice(0, 2).map(x => name(x[0])).join(' and ') || 'stock'} was written off`], [opex?.[1] ?? 0, () => `mostly because of ${money(opex[1])} spent on ${opex[0].toLowerCase()}`], [Math.max(0, fixed - r.gross), () => `because sales earned ${money(r.gross)} and rent, power and insurance cost ${money(fixed)}`]];
+    const c = [[r.writeoffs, () => `mostly because ${money(r.writeoffs)} of ${wasted.slice(0, 2).map(x => name(x[0])).join(' and ') || 'stock'} was written off`], [opex?.[1] ?? 0, () => `mostly because of ${money(opex[1])} spent on ${low(opex[0])}`], [Math.max(0, fixed - r.gross), () => `because sales earned ${money(r.gross)} and rent, power, insurance${r.interest ? ' and interest' : ''} cost ${money(fixed)}`]];
     out.headline = `${start}, ${c.sort((a, b) => b[0] - a[0])[0][1]()}.`;
-  } else out.headline = best.length ? `${start}, mostly thanks to ${name(best[0][0])}, which earned ${money(best[0][1])}${opex && opex[1] > best[0][1] ? `, even after ${money(opex[1])} on ${opex[0].toLowerCase()}` : ''}.` : `${start}.`;
+  } else out.headline = best.length ? `${start}, mostly thanks to ${name(best[0][0])}, which earned ${money(best[0][1])}${opex && opex[1] > best[0][1] ? `, even after ${money(opex[1])} on ${low(opex[0])}` : ''}.` : `${start}.`;
   const by = h?.lostBy ?? {}, top = k => Object.entries(by).map(([p, v]) => [p, v[k] ?? 0]).sort((a, b) => b[1] - a[1])[0];
   const out1 = top('stockout'), non = top('notstocked'), dear = top('expensive'), ratio = p => (shop.prices[p] ?? C.product[p].referencePrice) / C.product[p].referencePrice;
   const instal = S.loan > 0 && S.day % C.eco.loan.everyDays >= C.eco.loan.everyDays - 2 && S.day % C.eco.loan.everyDays !== 0 ? Math.min(S.loan, C.eco.loan.instalment) : 0;
+  const stale = S.ledger.filter(e => e.d === S.day && e.t === 'writeoff' && e.c === 'Expired').sort((a, b) => b.a - a.a)[0];
   if (instal && S.cash < instal + 15000) out.suggestion = `The next instalment of ${money(instal)} is close and you have ${money(S.cash)}. Buy lightly until it has gone.`;
-  else if (r.writeoffs > 1200 && wasted.length) out.suggestion = `Order less ${name(wasted[0][0])}: ${wasted[0][1].lostUnits} went to waste.`;
+  else if (stale && stale.a > 600) out.suggestion = `Order less ${name(stale.p)}: ${stale.q} went off before anyone bought ${stale.q === 1 ? 'it' : 'them'}.`;
   else if ((L.queue ?? 0) >= 6) out.suggestion = `${L.queue} items were put back because of the queue. A quicker checkout, a cashier or the brisk pace would keep them.`;
   else if (out1 && out1[1] >= 5) out.suggestion = `${C.product[out1[0]].name} ran out and ${out1[1]} people asked for it. Order more or give it a second slot.`;
   else if (non && non[1] >= 8 && shop.shelves.length < shop.maxShelves && S.cash > 60000) out.suggestion = `${non[1]} people asked for ${name(non[0])}, which you do not stock. An extra shelf would give it a home.`;
   else if (non && non[1] >= 8) out.suggestion = `${non[1]} people asked for ${name(non[0])}, which you do not stock. It may deserve the slot of your weakest product.`;
   else if (dear && dear[1] >= 6 && ratio(dear[0]) > 1.02) out.suggestion = `${dear[1]} people put ${name(dear[0])} back because of the price. Try a little lower.`;
   else if (shop.clean < 45) out.suggestion = 'The shop is getting grubby and customers are noticing. Sweep before opening or start a cleaning routine.';
-  else if (h && h.sat > 68 && dear && ratio(dear[0]) <= 1) out.suggestion = 'Customers are happy. There may be room to raise a few prices slightly.';
+  else if (S.day >= 3 && !shop.owned.includes('lighting') && S.cash > C.upgrade.lighting.cost + 45000) out.suggestion = `Better lighting costs ${money(C.upgrade.lighting.cost)} and makes everything on the shelves a little easier to sell.`;
+  else if (non && non[1] >= 5 && shop.shelves.length < shop.maxShelves && S.cash > C.upgrade.shelf.cost + 45000) out.suggestion = `People keep asking for ${name(non[0])} and other things you have no room for. An extra shelf would help.`;
+  else if (h && h.sat > 72 && dear && ratio(dear[0]) <= 1) out.suggestion = 'Customers are happy. There may be room to raise a few prices slightly.';
   else out.suggestion = S.loan > 0 && S.cash > 90000 ? 'You have spare cash. Compare paying down the loan with another shelf or better lighting.' : 'Steady day. Watch tomorrow’s forecast before you order.';
   return out;
+}
+
+// Share of an average crowd that would buy this product at today's price, if they came for it.
+export function buyChance(C, S, pid) {
+  const shop = S.shops[S.active], p = C.product[pid], r = priceOf(C, S, shop, pid) / referencePrice(C, S, pid), pres = presentation(C, S, shop)[pid] ?? 0;
+  let a = 0, b = 0;
+  for (const t of C.customers.types) { const w = t.share * (p.demographics[t.id] ?? 1); b += w; a += w / (1 + Math.exp(t.sensitivity * (r - t.tolerance - pres))); }
+  return a / b;
 }

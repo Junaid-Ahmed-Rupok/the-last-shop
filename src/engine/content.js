@@ -17,7 +17,7 @@ const SCHEMA = {
   scenarios: { id: T.str, name: T.str, text: T.str, days: v => Number.isInteger(v) && v > 0, goals: T.obj, goalText: T.arr, setup: T.obj, modifiers: T.arr },
   difficulty: { id: T.str, name: T.str, visitors: T.pos, dailyCosts: T.obj, negativeEvents: T.nonneg },
 };
-const EFFECTS = new Set(['visitors', 'demand', 'cost', 'reliability', 'stock', 'cash', 'rep', 'clean', 'rel', 'service', 'tolerance', 'rival', 'opcost', 'morale', 'standing', 'flag', 'rent', 'loyalty', 'sell']);
+const EFFECTS = new Set(['visitors', 'demand', 'cost', 'reliability', 'stock', 'cash', 'rep', 'clean', 'rel', 'service', 'tolerance', 'rival', 'opcost', 'morale', 'standing', 'flag', 'rent', 'loyalty', 'weather', 'sell']);
 
 export class ContentError extends Error {}
 const fail = (file, entry, field, why) => { throw new ContentError(`content/${file}.json: entry "${entry}", field "${field}" ${why}`); };

@@ -6,7 +6,7 @@
   "stock": {"coffee": 10, "soda": 10, "crisps": 10, "soap": 10, "tissue": 10, "pens": 10}
  },
  "campaignDays": 30,
- "loan": {"dailyInterest": 0.01, "instalment": 30000, "everyDays": 7},
+ "loan": {"dailyInterest": 0.01, "instalment": 30000, "everyDays": 7, "deferFee": 1500, "maxDeferrals": 2},
  "insolvencyClosings": 3,
  "visitors": {"floor": 0.5, "randomLow": 0.9, "randomHigh": 1.1},
  "shopping": {"minItems": 1, "maxItems": 3, "budgetLow": 0.7, "budgetHigh": 1.3, "slotUnits": 24, "presentationCap": 0.15, "impulseChance": 0.22, "impulseChanceOthers": 0.02, "impulseMaxPrice": 700, "regulars": 24},

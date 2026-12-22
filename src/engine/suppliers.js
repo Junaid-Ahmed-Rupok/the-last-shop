@@ -55,6 +55,7 @@ export function placeOrder(C, S, a, fx) {
   if (!a.credit) post(S, 'prepay', total, `Order from ${s.name}`);
   for (const l of lines) if (!S.adopted.includes(l.p)) { S.adopted.push(l.p); fx.push({ type: 'note', tone: 'info', text: `Customers will now ask for ${C.product[l.p].name.toLowerCase()}.` }); }
   S.orders.push(order);
+  if (S.lastOrder && S.lastOrder.day !== S.day) S.prevOrder = S.lastOrder;
   const was = S.lastOrder?.day === S.day ? S.lastOrder : { day: S.day, by: {} };
   const by = was.by[s.id] ??= {}; for (const l of lines) by[l.p] = (by[l.p] ?? 0) + l.q; S.lastOrder = was;
   S.rel[s.id] = clamp(S.rel[s.id] + Math.min(3, 0.4 + total / 12000), 0, 100);

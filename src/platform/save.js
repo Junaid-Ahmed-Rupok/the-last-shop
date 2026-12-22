@@ -10,7 +10,7 @@ export const MIGRATIONS = {
     const { stock, shelves, prices, ...rest } = S;
     return { ...rest, loyalty: 10, active: 0, shops: S.shops ?? [{ loc: 'tanners', rent: null, maxShelves: 8, shelves, stock, prices, promos: {}, keepPromos: false, owned: [], cleaning: false, clean: 70, stance: 'steady', campaign: null, carry: null, staff: [], online: false, delivery: false, delegated: false, grace: 10, open: null, lastSold: {}, recentSales: [] }], schemaVersion: 2 };
   },
-  2: S => ({ ...S, news: S.news ?? [], unattended: S.unattended ?? [], journal: S.journal ?? [], seedText: S.seedText ?? String(S.seed), schemaVersion: 3 }), // version 2 had no news, journal or readable seed
+  2: S => ({ ...S, news: S.news ?? [], unattended: S.unattended ?? [], journal: S.journal ?? [], seedText: S.seedText ?? String(S.seed), defer: false, deferrals: S.deferrals ?? 0, schemaVersion: 3 }), // version 2 had no news, journal, readable seed or late instalments
 };
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), num = v => typeof v === 'number' && Number.isFinite(v);

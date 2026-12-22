@@ -1,0 +1,13 @@
+Copyright (c) 2026 Sarder Junaid Ahmed. All rights reserved.
+
+This notice covers the creative assets of The Last Shop:
+- the artwork: product icons in content/products.json, and the people, shop and
+  street drawings in src/ui/art.js and src/ui/scene.js;
+- the story, dialogue and event text in content/;
+- the names and characters, including "The Last Shop" and Bellweather;
+- the sound designs in src/platform/audio.js;
+- the screenshots in docs/screenshots/.
+
+These assets may not be copied, changed, redistributed or used in another work
+without written permission from the copyright holder. Running the game from this
+repository for personal use is permitted.

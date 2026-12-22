@@ -548,7 +548,7 @@
    ],
    "speaker": "bank",
    "title": "First instalment",
-   "text": "The bank’s letter is polite in the way a locked door is polite. Three hundred dollars will be taken at closing tonight, and again every seventh day. Underneath, somebody has added in biro: “Good luck. My gran shopped there.”",
+   "text": "The bank’s letter is polite in the way a locked door is polite. Three hundred dollars will be taken at closing tonight, and again every seventh day, unless you ask them to wait. Underneath, somebody has added in biro: “Good luck. My gran shopped there.”",
    "effects": [],
    "choices": []
   },
@@ -1145,7 +1145,13 @@
    "speaker": "bank",
    "title": "The barometer",
    "text": "Odile’s barometer has gone round to a word you have never seen it use. The radio says tomorrow night. Along the Row, people are carrying things upstairs.",
-   "effects": [],
+   "effects": [
+    {
+     "k": "weather",
+     "target": "rain",
+     "v": 2
+    }
+   ],
    "choices": [
     {
      "label": "Prepare properly",
@@ -1214,6 +1220,11 @@
      "k": "visitors",
      "v": 0.85,
      "days": 1
+    },
+    {
+     "k": "weather",
+     "target": "rain",
+     "v": 1
     }
    ],
    "choices": [
@@ -1291,6 +1302,11 @@
      "k": "visitors",
      "v": 0.85,
      "days": 1
+    },
+    {
+     "k": "weather",
+     "target": "rain",
+     "v": 1
     }
    ],
    "choices": [
@@ -1376,6 +1392,11 @@
      "k": "visitors",
      "v": 0.85,
      "days": 1
+    },
+    {
+     "k": "weather",
+     "target": "rain",
+     "v": 1
     }
    ],
    "choices": [

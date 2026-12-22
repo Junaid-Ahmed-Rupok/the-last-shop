@@ -10,7 +10,7 @@ import { makeCandidates, expectedWage, productivity, staffEffects } from './staf
 import { makeRivals, baseScore, standings, rivalPrice, competitionFactor } from './rivals.js';
 import { checkProgress } from './progression.js';
 import { test, stat } from './predicates.js';
-import { planRestock, measure, advice } from './insight.js';
+import { planRestock, measure, advice, buyChance } from './insight.js';
 
 export const SCHEMA_VERSION = 3;
 export const ALL_FEATURES = { events: true, rivals: true, staff: true, story: true, unlocks: true, achievements: true, market: true, weather: true, placement: true, upkeep: true, queue: true };
@@ -41,10 +41,10 @@ export function createEngine(C) {
       weather: 'sunny', forecast: 'cloudy', drift: {}, rel: Object.fromEntries(C.suppliers.map(s => [s.id, s.relationship])), rivals: makeRivals(C), seen: [], rank: 4, scoreBase: 1,
       unlocked: [...(set.unlocks ?? [])], achieved: [], rankTitle: 0, candidates: [], attention: E.service.attention, adopted: [], limit: set.products || set.suppliers ? { products: set.products ?? null, suppliers: set.suppliers ?? null } : null,
       totals: { sales: 0, totalSales: 0, revenue: 0, totalRevenue: 0, visitors: 0, bestVisitors: 0, profitableDays: 0, bestProfit: 0, bestSoloProfit: 0, cheapProfitDays: 0, dearProfitDays: 0, cleanDay: 0, noWasteStreak: 0, promoDays: 0, campaigns: 0, luxurySold: 0, onlineOrders: 0, dealsWon: 0, brokenPromises: 0, kindness: 0, everHired: 0, gold: 0 },
-      ending: null, result: null, nextId: 1, unattended: [],
+      ending: null, result: null, nextId: 1, unattended: [], defer: false, deferrals: 0,
     };
     const shop = S.shops[0];
-    if (set.maxShelves) shop.maxShelves = set.maxShelves;
+    if (set.maxShelves) { shop.maxShelves = set.maxShelves; if (shop.shelves.some(x => x.pos >= set.maxShelves)) shop.shelves.forEach((x, i) => { x.pos = i; }); }
     S.adopted = C.products.filter(p => (set.products ? set.products.includes(p.id) : !p.unlock)).map(p => p.id);
     for (const [p, q] of Object.entries(set.stock ?? E.start.stock)) { shop.stock[p] = { b: [[q, C.product[p].shelfLifeDays ? 1 + C.product[p].shelfLifeDays : 0]], v: q * C.product[p].wholesaleCost }; }
     if (set.products) for (const id of set.products) { const u = C.product[id].unlock; if (u && !S.unlocked.includes(u)) S.unlocked.push(u); }
@@ -102,6 +102,7 @@ export function createEngine(C) {
       check(S, a) { if (!C.product[a.product] || ![0, 10, 20, 30].includes(a.off)) return 'Unknown promotion.'; const live = Object.entries(shopOf(S).promos).filter(x => x[1] && x[0] !== a.product).length; return planning(S) ?? (a.off && live >= 3 ? 'Three promotions a day is the most people will read.' : null); },
       run: (S, a) => { if (a.off) shopOf(S).promos[a.product] = a.off; else delete shopOf(S).promos[a.product]; },
     },
+    keepPromos: { check: (S, a) => planning(S) ?? (typeof a.on === 'boolean' ? null : 'Choose on or off.'), run: (S, a) => { shopOf(S).keepPromos = a.on; } },
     campaign: { check: (S, a) => planning(S) ?? (a.id === null || C.campaign[a.id] ? null : 'Unknown campaign.') ?? (a.id && C.campaign[a.id].cost > S.cash ? `You need ${money(C.campaign[a.id].cost)}.` : null), run: (S, a) => { shopOf(S).campaign = a.id; } },
     sweep: { check: S => planning(S) ?? (S.attention >= C.eco.service.sweep.attention ? shopOf(S).clean >= 97 ? 'The shop is already spotless.' : null : 'You have no energy left for that today.'), run: S => { S.attention -= C.eco.service.sweep.attention; shopOf(S).clean = clamp(shopOf(S).clean + C.eco.service.sweep.clean, 0, 100); } },
 
@@ -117,6 +118,10 @@ export function createEngine(C) {
     close: { check: S => (S.phase === 'open' ? null : 'The shop is not open.'), run: (S, a, fx) => closeDay(C, S, fx) },
     nextDay: { check: S => (S.phase === 'close' ? null : 'Close the shop first.'), run: (S, a, fx) => nextDay(C, S, fx) },
 
+    defer: { // ask the bank to skip tonight's instalment; the debt and its interest stay
+      check: (S, a) => planning(S) ?? (typeof a.on !== 'boolean' ? 'Choose yes or no.' : S.loan <= 0 ? 'There is no loan.' : S.day % C.eco.loan.everyDays ? 'No instalment is due today.' : a.on && S.deferrals >= C.eco.loan.maxDeferrals ? 'The bank has been patient twice already.' : null),
+      run: (S, a) => { S.defer = a.on; },
+    },
     repay: { check: (S, a) => notOpen(S) ?? (S.loan <= 0 ? 'The loan is already repaid.' : isInt(a.amount) && a.amount > 0 && a.amount <= S.loan ? a.amount > S.cash ? `You have ${money(Math.max(0, S.cash))}.` : null : 'Choose an amount up to the balance.'), run: (S, a, fx) => { post(S, 'principal', a.amount, 'Extra repayment'); if (!S.loan) fx.push({ type: 'debtfree' }); checkProgress(C, S, fx); } },
     upgrade: {
       check(S, a) {
@@ -173,5 +178,6 @@ export function createEngine(C) {
   engine.planRestock = (S, sid) => planRestock(C, S, sid);
   engine.measure = (S, id) => measure(C, S, id, install);
   engine.advice = S => advice(C, S);
+  engine.buyChance = (S, pid) => buyChance(C, S, pid);
   return engine;
 }
