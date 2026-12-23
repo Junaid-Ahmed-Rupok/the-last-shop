@@ -11,7 +11,7 @@ export function discount(C, S, sid) {
 }
 export function unitCost(C, S, sid, pid) {
   const p = C.product[pid], s = C.supplier[sid];
-  const list = p.wholesaleCost * s.priceMultiplier * (S.drift[p.category] ?? 1) * mul(S, 'cost', forProduct(p));
+  const list = p.wholesaleCost * s.priceMultiplier * (S.drift[p.category] ?? 1) * mul(S, 'cost', forProduct(p)) * (C.diff[S.difficulty].wholesale ?? 1);
   return Math.max(1, Math.round(list * (1 - discount(C, S, sid))));
 }
 export const reliability = (C, S, sid) => clamp(C.supplier[sid].reliability + add(S, 'reliability', forId(sid)), 0, 1);

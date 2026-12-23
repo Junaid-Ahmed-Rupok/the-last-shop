@@ -40,3 +40,5 @@ export const BOTS = {
   staffed: { price: 1, suppliers: ['marlow'], cashier: true, clean: true },
   bulk: { price: 0.97, suppliers: ['harbour', 'greenhollow', 'marlow'], checkout: true },
 };
+// Mixes suppliers and takes the active choice in every story beat and event, but never sells the shop. Kept out of BOTS, which compare passive styles.
+export const ENGAGED = { price: 0.95, suppliers: ['harbour', 'pinchbeck', 'greenhollow', 'marlow'], checkout: true, choose: def => (def.id.startsWith('offer') ? 1 : 0) };

@@ -60,8 +60,8 @@ class Game {
     for (const e of effects) switch (e.type) {
       case 'visitor': { const S = this.S, o = S.shops[S.active].open, line = o.recent.filter(x => x.start > e.rec.t && x.i !== e.rec.i && !x.left).length; if (this.motion !== 'off') this.scene.visitor(S, e.rec, line, this.motion === 'reduced'); cue('bell'); cue('step'); if (e.rec.spent) setTimeout(() => cue('till'), 260); break; }
       case 'note': this.toast(e.text, e.tone); break;
-      case 'order': cue('stock'); if (!effects.some(x => x.type === 'delivery')) this.toast(`Ordered from ${C.supplier[e.supplier].name}: ${money(e.total)}.`); break;
-      case 'delivery': this.toast(e.text, e.tone); break;
+      case 'order': cue('stock'); if (action.supplier && this.C.supplier[action.supplier].leadTimeDays) this.toast(`Ordered from ${C.supplier[e.supplier].name}: ${money(e.total)}.`); break;
+      case 'delivery': if (e.tone === 'bad' || action.type !== 'order') this.toast(e.text, e.tone); break;
       case 'spoil': if (e.q) spoiled.push([e.q, name(e.p).toLowerCase()]); break;
       case 'negotiation': cue(e.won ? 'good' : 'bad'); this.toast(e.won ? 'They agreed.' : e.withdrawn ? 'They withdrew the whole offer.' : 'They said no.', e.won ? 'good' : 'bad'); break;
       case 'unlock': cue('good'); this.toast(`Unlocked: ${C.unlock[e.id].name}. ${C.unlock[e.id].tradeoff}.`, 'good'); break;
@@ -98,7 +98,7 @@ class Game {
   sheetState() { const s = $('#sheet'); if (!s) return; s.classList.toggle('down', !this.ui.sheet); const g = $('.grab', s); g.textContent = this.ui.sheet ? 'Hide' : 'Show'; g.setAttribute('aria-label', `${this.ui.sheet ? 'Hide' : 'Show'} the ledger`); g.setAttribute('aria-expanded', String(this.ui.sheet)); }
   banner() { const b = $('#banner'); if (!b) return; b.innerHTML = this.store.failed ? `<p class="alarm-box">This browser ${this.why === 'full' ? 'has no storage space left' : 'is blocking storage'}, so the game cannot save here. ${P.go('Download a save file', 'export')}</p>` : ''; }
   storageProblem(why) { this.why = why; if (this.S) this.banner(); }
-  toast(text, tone = 'info') { const t = document.createElement('p'); t.className = `toast ${tone}`; t.textContent = text; const box = $('#toasts'); box.append(t); while (box.children.length > (innerWidth < 1024 ? 2 : 4)) box.firstChild.remove(); setTimeout(() => t.remove(), 2400 + text.length * 45); }
+  toast(text, tone = 'info') { const t = document.createElement('p'); t.className = `toast ${tone}`; t.textContent = text; const box = $('#toasts'); box.append(t); while (box.children.length > (innerWidth < 1024 ? 1 : 4)) box.firstChild.remove(); setTimeout(() => t.remove(), 2400 + text.length * 45); }
   live() { // cheap updates while the shop is open
     const S = this.S, o = S.shops[S.active].open; if (this.ui.tab === 'today' && $('#live-stats')) { $('#live-stats').innerHTML = P.openStats(this.E, S, this.ui); const f = $('#feed'); if (f) f.innerHTML = o.recent.slice().reverse().map(r => P.feedItem(this.C, r)).join(''); }
     $('#hud .cash dd').textContent = P.whole(S.cash); this.scene.render(S);

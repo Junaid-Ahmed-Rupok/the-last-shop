@@ -11,6 +11,7 @@ Choices made where the specification was open, with the reason.
 - **Grants and fees** appear as a negative event cost, because the profit definition has no "other income" line.
 - **Extra content files.** `economy.json` holds formula values and `progression.json` holds unlocks, ranks and achievements, so no balance number sits in code.
 - **Storage space is unlimited.** Cash and spoilage already limit overbuying.
+- **Hard has 4% dearer wholesale prices and more frequent trouble** than the specification's table lists. Without them it barely differed from Normal.
 
 ## The shop
 - **Eye level** adds 0.02 presentation, each stocked **window slot** adds 0.4% visitors, and **checkout slots** trigger impulse purchases of items up to $7.

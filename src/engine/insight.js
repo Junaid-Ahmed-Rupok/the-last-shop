@@ -48,7 +48,7 @@ export function advice(C, S) {
   const opex = Object.entries(r.causes).filter(x => !['Rent', 'Utilities', 'Insurance and upkeep'].includes(x[0])).sort((a, b) => b[1] - a[1])[0];
   const wasted = list.filter(x => x[1].writeoff).sort((a, b) => b[1].writeoff - a[1].writeoff);
   const best = list.map(([p, v]) => [p, v.revenue - v.cogs]).sort((a, b) => b[1] - a[1]);
-  const L = h?.lost ?? {}, fixed = r.rent + r.utilities + r.upkeep + r.interest, low = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const L = h?.lost ?? {}, fixed = r.rent + r.utilities + r.upkeep + r.interest, names = new Set(['Mrs', 'Mr', ...C.story.cast.flatMap(c => c.name.split(' ')), ...C.suppliers.flatMap(x => x.name.split(' ')), ...C.staff.names.flatMap(n => n.split(' '))]), low = t => (names.has(t.split(/[ ,’]/)[0]) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const start = up ? (m === 0 ? 'You broke even today' : `You made ${money(m)} today`) : `You lost ${money(m)} today`;
   if (!up) {
     const c = [[r.writeoffs, () => `mostly because ${money(r.writeoffs)} of ${wasted.slice(0, 2).map(x => name(x[0])).join(' and ') || 'stock'} was written off`], [opex?.[1] ?? 0, () => `mostly because of ${money(opex[1])} spent on ${low(opex[0])}`], [Math.max(0, fixed - r.gross), () => `because sales earned ${money(r.gross)} and rent, power, insurance${r.interest ? ' and interest' : ''} cost ${money(fixed)}`]];

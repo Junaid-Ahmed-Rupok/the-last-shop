@@ -120,10 +120,11 @@ dialog { border: 0; padding: 0; width: min(580px, calc(100vw - 24px)); max-heigh
 }
 @media (max-width: 1023px) and (min-width: 700px) { .panel { padding-inline: var(--s6); } }
 @media (max-width: 480px) {
-  h2 { font-size: 1.4rem; } .panel { padding: var(--s3) var(--s3) 0 22px; } .foot { margin-right: calc(-1 * var(--s3)); margin-left: -6px; padding-inline: 6px var(--s3); } .steps button, .steps span { font-size: .72rem; } .tag { padding-inline: 7px; } .tag.day dd small { display: none; }
+  h2 { font-size: 1.4rem; } .panel { padding: var(--s3) var(--s3) 0 22px; } .foot { margin-right: calc(-1 * var(--s3)); margin-left: -6px; padding-inline: 6px var(--s3); } .steps button, .steps span { font-size: .72rem; } .tag { padding-inline: 7px; } .tools .btn { padding-inline: 10px; } .order .total { flex: 1 0 100%; margin: 0; } .order > .btn { flex: 1 1 0; } .score { grid-template-columns: repeat(4, minmax(0, 1fr)); } .score li { font-size: .78rem; } .score b { font-size: 1.15rem; } .tag.day dd small { display: none; }
   .goods li { grid-template-columns: 34px minmax(0, 1fr) auto; } .goods .g-cost { text-align: right; } .goods .stepper { grid-column: 2/4; justify-self: end; margin-top: -4px; } .prices li { grid-template-columns: 34px minmax(0, 1fr); } .prices .stepper { grid-column: 2; } .promo { grid-column: 2; } .tag.weather, .tag.rank { display: none; } .index { font-size: .84rem; } .index th, .index td { padding-inline: 3px; }
   .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); } .live { gap: 0 var(--s3); } .lost li { grid-template-columns: 24px 1.3fr .7fr 30px; }
 }
 @media (min-width: 1500px) { .game { grid-template-columns: minmax(0, 1fr) 560px; } }
 @media (max-height: 520px) and (max-width: 1023px) { .game { height: auto; min-height: 100dvh; } .panel { overflow: visible; } .foot { position: static; } }
+@media (hover: none) { .mouse { display: none; } }
 @media (forced-colors: active) { .slot, .chip, .btn { border: 1px solid; } .bar i { background: Highlight; } }

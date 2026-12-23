@@ -39,7 +39,17 @@ Net profit is before depreciation. Every average is within 15% of its target.
 | Best play style over 60 seeds | no style always best | cheap wholesaler 22, bulk 22, low prices 12, reference 2, local 2 |
 | Top-earning product over 30 seeds | no product always best | coffee 23, tissue 6, batteries 1 |
 
-Hard is well inside its target, so a careful player will find it demanding for the Independent Index more than for survival. Raising prices 8% throughout never finished first.
+### Hard
+
+Survival on Hard was 100% for almost every style with only the specified settings, so three things were added: wholesale prices 4% higher, twice the weight on negative events (was 1.45), and shorter warnings. 40 seeds each:
+
+| Player | Survives | Finishes first |
+|---|---|---|
+| Prices 8% high | 80% | 0% |
+| Buys in bulk, takes the cautious choice every time | 97.5% | 0% |
+| Mixes suppliers, takes the active choice in story and events | 95% | 45% |
+
+The specification's simple reinvesting strategy still survives every Hard run, because it never overspends. Hard mainly tests whether you can finish first.
 
 ## Challenges: 7 play styles, 12 seeds each
 

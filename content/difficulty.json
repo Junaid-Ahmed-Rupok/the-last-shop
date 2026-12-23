@@ -34,8 +34,9 @@
    "utilities": 2700,
    "upkeep": 1700
   },
-  "negativeEvents": 1.45,
+  "negativeEvents": 2,
   "warning": -1,
-  "rivalEdge": 1.06
+  "rivalEdge": 1.06,
+  "wholesale": 1.04
  }
 ]

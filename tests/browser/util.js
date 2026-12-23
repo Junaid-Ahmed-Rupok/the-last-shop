@@ -5,7 +5,7 @@ import { serve } from './server.js';
 let playwright; try { playwright = await import('playwright'); } catch { playwright = createRequire('/opt/npm-tools/')('playwright'); }
 export const OUT = new URL('./output/', import.meta.url); mkdirSync(OUT, { recursive: true });
 export async function open(options = {}) {
-  const server = await serve(), browser = await playwright.chromium.launch(), context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options }), page = await context.newPage(), problems = [];
+  const server = await serve(), browser = await playwright[process.env.BROWSER ?? 'chromium'].launch(), context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options }), page = await context.newPage(), problems = [];
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()); }); page.on('pageerror', e => problems.push(e.message));
   page.on('request', r => { if (!r.url().startsWith(server.url) && !/^(data|blob):/.test(r.url())) problems.push(`external request: ${r.url()}`); });
   page.on('response', r => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });

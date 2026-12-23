@@ -96,7 +96,7 @@ export function floorplan(E, S, ui) {
   }
   const tray = Object.keys(shop.stock).filter(p => L.units(shop, p) > 0).sort((a, b) => (counts[a] ?? 0) - (counts[b] ?? 0));
   const picked = ui.picked?.product ?? (ui.picked?.slot ? shop.shelves[ui.picked.slot[0]]?.slots[ui.picked.slot[1]] : null);
-  return `<p class="hint" role="status">${ui.moving !== null ? 'Choose a free place, or another shelf’s Move button to cancel.' : picked ? `${esc(C.product[picked].name)} picked. Now choose a slot.` : 'Pick a product, then a slot. With a mouse you can also drag.'}</p>${Object.entries(zones).filter(z => z[1].length).map(([z, list]) => `<section class="zone ${z}"><h3>${names[z]}</h3><div class="shelves">${list.join('')}</div></section>`).join('')}
+  return `<p class="hint" role="status">${ui.moving !== null ? 'Choose a free place, or another shelf’s Move button to cancel.' : picked ? `${esc(C.product[picked].name)} picked. Now choose a slot.` : 'Pick a product, then a slot.<span class="mouse"> With a mouse you can also drag.</span>'}</p>${Object.entries(zones).filter(z => z[1].length).map(([z, list]) => `<section class="zone ${z}"><h3>${names[z]}</h3><div class="shelves">${list.join('')}</div></section>`).join('')}
 <section><h3>Storage</h3><div class="tray">${tray.map(p => `<button type="button" class="chip ${ui.picked?.product === p ? 'sel' : ''} ${counts[p] ? '' : 'new'}" data-drag="p:${p}" data-do="pick" data-arg="${j(p)}" data-k="pick-${p}" aria-pressed="${ui.picked?.product === p}">${icon(p)}<span>${esc(C.product[p].name)}</span><i>${L.units(shop, p)}${counts[p] ? '' : ', no slot'}</i></button>`).join('') || '<p>No stock at all. Buy something first.</p>'}</div></section>`;
 }
 export function arrange(E, S, ui) {

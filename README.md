@@ -34,6 +34,8 @@ npm install && npx playwright install chromium
 npm run test:browser      # a full campaign, saves, keyboard play and layouts, about 2 minutes
 ```
 
+`BROWSER=firefox npm run test:browser` or `BROWSER=webkit` runs the same tests in another engine, after `npx playwright install firefox webkit`.
+
 `SEEDS=50 npm run test:balance` gives a quicker look. Browser screenshots go to `tests/browser/output/`.
 
 ## Controls
