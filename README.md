@@ -1,5 +1,7 @@
 # The Last Shop
 
+**[Play it in your browser](https://junaid-ahmed-rupok.github.io/the-last-shop/)**
+
 A shop management game for the browser. You inherit a nearly bankrupt neighbourhood shop in Bellweather, a $1,200 loan and a bell that sticks. In thirty days you buy stock, arrange shelves, set prices, serve customers, deal with rivals and decide what kind of neighbour to be.
 
 ![The shop open for business](docs/screenshots/open.jpg)
